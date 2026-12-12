@@ -43,3 +43,4 @@ Consulter `references/modeles-word-pptx.md` et `references/assets-urls.md` :
   - `Début de la phase retour`
 - **Ne jamais inventer** un horaire, une salle, un score, un adversaire ou un contact manquant : demander les informations absentes avant de générer.
 - **Style strict v1.3** : zéro barre épaisse colorée en haut ou sur le côté (`border-top`/`border-left`), arrondis divisés par deux (`border-radius` `4px`–`9px`, max `12px`), et polices exclusives interdites à tout fallback (`Aptos Display` + `Aptos` en Office ; `Bebas Neue`, `Permanent Marker`, `Barlow`, `Contrail One` en Instagram/Web).
+- **Affiches (événements, tournois, forums)** : **Canva reste la référence officielle** (`DAGxohUOlu8`, `DAHU6FAlqcY`, Brand Kit `kAFmis_DpxM`).

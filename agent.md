@@ -90,3 +90,4 @@ Toute modification apportée aux règles graphiques, aux scripts, aux assets ou 
    - Tester la génération `.docx`, `.pptx`, Instagram `1080×1350` & `1080×1920` en isolation (y compris depuis le ZIP Claude décompressé et le pack Gemini).
    - Contrôler visuellement `docs/index.html` et au moins un PNG généré.
    - Vérifier que `.venv/` reste exclu par `.gitignore`, puis commiter et exécuter `git push origin main` (et vérifier le succès du workflow `.github/workflows/deploy-pages.yml`).
+- **Affiches (événements, tournois, forums)** : **Canva reste la référence officielle** (`DAGxohUOlu8`, `DAHU6FAlqcY`, Brand Kit `kAFmis_DpxM`).

@@ -126,3 +126,4 @@ Templates supportes : `game-day`, `weekend-schedule`, `monthly-cover`, `monthly-
 - **Polices strictement verrouillées (interdit d'en utiliser d'autres)** :
   - Office (Word / PowerPoint) : **`Aptos Display`** et **`Aptos`** uniquement.
   - Instagram & Web : **`Bebas Neue`**, **`Permanent Marker`** (`Edo` sur Canva), **`Barlow`** (`Malik` sur Canva) et **`Contrail One`** uniquement (aucun `Arial`, `Segoe UI`, `Roboto`, `monospace` ou police système générique).
+- **Affiches (événements, tournois, forums)** : **Canva reste la référence officielle** (`DAGxohUOlu8`, `DAHU6FAlqcY`, Brand Kit `kAFmis_DpxM`).

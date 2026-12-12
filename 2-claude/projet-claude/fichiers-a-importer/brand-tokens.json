@@ -1,11 +1,12 @@
 {
   "meta": {
     "name": "Charte Graphique — La Chapelaine Handball · Porterie Handball · Alliance Portes de l'Erdre",
-    "version": "1.5.0",
+    "version": "2.0.0",
     "updated_at": "2026-12-12",
     "canva_brand_kit_id": "kAFmis_DpxM",
     "office_mode_default": "light",
-    "social_mode_default": "dark"
+    "social_mode_default": "dark",
+    "posters_reference": "Canva reste la référence officielle pour les affiches (DAGxohUOlu8, DAHU6FAlqcY, Brand Kit kAFmis_DpxM)."
   },
   "typography": {
     "office": {

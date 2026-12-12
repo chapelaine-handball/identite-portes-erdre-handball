@@ -88,12 +88,6 @@
       max-width: 640px;
       font-size: 15px;
     }
-    .hero-tagline {
-      font-family: 'Contrail One';
-      color: var(--gold);
-      font-size: 16px;
-      margin-top: 6px;
-    }
 
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
@@ -249,7 +243,6 @@
           <div class="hero-kicker">PORTES DE L'ERDRE HANDBALL · CHARTE OFFICIELLE</div>
           <h1 class="hero-title"><span class="green">LA CHAPELAINE</span> · <span class="orange">PORTERIE (PHB)</span> · PORTES DE L'ERDRE</h1>
           <p class="hero-sub">Portail public des logos (couleur &amp; monochromes), filigranes, icônes de salles, jetons JSON, modèles Office et Skills IA prêts à importer.</p>
-          <div class="hero-tagline">Dark Mode · Polices officielles verrouillées · Mode Clair Office</div>
         </div>
       </div>
 
@@ -268,7 +261,7 @@
         <span>Référence universelle vers ce portail et ses assets en ligne</span>
       </div>
       <div class="prompt-box">
-        <div id="generic-prompt-text" class="prompt-text">Respecte strictement la charte graphique officielle disponible sur https://padewitte.github.io/identite-portes-erdre-handball/ (jetons et codes couleurs : https://padewitte.github.io/identite-portes-erdre-handball/assets/brand-tokens.json). Utilise exclusivement les logos officiels (couleur ou monochrome blanc/noir selon le fond) et les polices de la charte (Aptos Display et Aptos pour Word/PowerPoint ; Bebas Neue, Permanent Marker, Barlow et Contrail One pour le Web et Instagram). Ne mets jamais de barre épaisse colorée en haut ou sur le côté et garde des arrondis discrets (<= 9px).</div>
+        <div id="generic-prompt-text" class="prompt-text">Respecte strictement la charte graphique officielle disponible sur https://padewitte.github.io/identite-portes-erdre-handball/ (jetons et codes couleurs : https://padewitte.github.io/identite-portes-erdre-handball/assets/brand-tokens.json). Utilise exclusivement les logos officiels (couleur ou monochrome blanc/noir selon le fond) et les polices de la charte (Aptos Display et Aptos pour Word/PowerPoint ; Bebas Neue, Permanent Marker, Barlow et Contrail One pour le Web et Instagram). Ne mets jamais de barre épaisse colorée en haut ou sur le côté et garde des arrondis discrets (<= 9px). Pour les affiches (A4/A3/événements), Canva reste la référence officielle.</div>
         <div class="prompt-actions">
           <span class="prompt-hint">Collez cette instruction au début de n'importe quel prompt (ChatGPT, Claude, Gemini, Mistral...) ayant besoin des logos ou règles graphiques.</span>
           <button class="btn-copy" onclick="copyTextById('generic-prompt-text', this)">Copier l'instruction</button>
@@ -566,6 +559,7 @@
             <li class="tpl-item"><span>Source Logo 50 ans La Chapelaine</span><a class="link-dl" href="./assets/sources/laChapelaineHandBall-Logo-50ans.ai" download>.AI</a></li>
           </ul>
           <p class="card-desc"><strong>Antigravity</strong> : cloner le <a class="link-dl" href="https://github.com/padewitte/identite-portes-erdre-handball">dépôt GitHub</a> et ouvrir la racine directement dans Antigravity (<span class="token-pill">GEMINI.md</span> + <span class="token-pill">.agents/skills/</span>).</p>
+          <p class="card-desc"><strong>Affiches</strong> : pour les affiches (événements, tournois, forums), <strong>Canva reste la référence officielle</strong> (<span class="token-pill">DAGxohUOlu8</span>, <span class="token-pill">DAHU6FAlqcY</span>, Brand Kit <span class="token-pill">kAFmis_DpxM</span>).</p>
         </div>
       </div>
     </section>
@@ -577,34 +571,9 @@
       </div>
       <div class="changelog-list">
         <div class="changelog-item">
-          <span class="changelog-ver">v1.5</span>
+          <span class="changelog-ver">v2.0</span>
           <span class="changelog-date">12/12/2026</span>
-          <p class="changelog-text">Correction globale de l'email La Chapelaine (<span class="token-pill">chapelaine@handball-44.fr</span>) dans les tokens, modèles, exemples, skills et portail ; simplification Antigravity (<span class="token-pill">GEMINI.md</span> et <span class="token-pill">.agents/skills/</span> déplacés à la racine du dépôt à cloner directement).</p>
-        </div>
-        <div class="changelog-item">
-          <span class="changelog-ver">v1.4</span>
-          <span class="changelog-date">12/12/2026</span>
-          <p class="changelog-text">Passage du portail en Dark Mode aux couleurs Vert/Orange ; suppression du terme « Alliance » dans le titre et du logo Treillières sous Portes de l'Erdre ; intégration des fichiers de <span class="token-pill">tmp/</span> (bannière HelloAsso, <span class="token-pill">.ai</span> et monochromes Chapelaine) ; génération des monochromes Blanc &amp; Noir pour Porterie (PHB) et HBC Gesvres ; ajout du prompt générique.</p>
-        </div>
-        <div class="changelog-item">
-          <span class="changelog-ver">v1.3</span>
-          <span class="changelog-date">12/12/2026</span>
-          <p class="changelog-text">Suppression des barres colorées épaisses (haut/côté) ; arrondis (<span class="token-pill">border-radius</span>) divisés par deux ; verrouillage strict des polices officielles ; ajout de <span class="token-pill">agent.md</span> ; modèles et ZIP régénérés.</p>
-        </div>
-        <div class="changelog-item">
-          <span class="changelog-ver">v1.2</span>
-          <span class="changelog-date">12/12/2026</span>
-          <p class="changelog-text">Mise en ligne GitHub Pages (<span class="token-pill">padewitte.github.io/identite-portes-erdre-handball</span>) et chargement HTTPS automatique des logos/filigranes avec CORS dans le Skill Gemini Canvas.</p>
-        </div>
-        <div class="changelog-item">
-          <span class="changelog-ver">v1.1</span>
-          <span class="changelog-date">12/12/2026</span>
-          <p class="changelog-text">Séparation en 3 dossiers autonomes (<span class="token-pill">1-antigravity</span>, <span class="token-pill">2-claude</span> sans <span class="token-pill">.ttf/.svg</span> via <span class="token-pill">fonts_bundle.py</span>, <span class="token-pill">3-gemini-chat</span> pour Gemini Skills).</p>
-        </div>
-        <div class="changelog-item">
-          <span class="changelog-ver">v1.0</span>
-          <span class="changelog-date">11/12/2026</span>
-          <p class="changelog-text">Audit Canva 2024–2027, Instagram &amp; Master PPTX ; extraction des assets ; création des 6 profils et des générateurs Word, PowerPoint et Instagram.</p>
+          <p class="changelog-text">Création de la charte en ligne : 6 profils officiels, logos couleur et monochromes, modèles Word/PowerPoint, Skills IA (Antigravity, Claude, Gemini) et portail public GitHub Pages (Canva reste la référence pour les affiches).</p>
         </div>
       </div>
     </section>

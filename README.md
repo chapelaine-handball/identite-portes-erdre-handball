@@ -61,4 +61,6 @@ git push -u origin main
 
 ## Prompt générique à copier dans n'importe quelle IA
 
-> Respecte strictement la charte graphique officielle disponible sur https://padewitte.github.io/identite-portes-erdre-handball/ (jetons et codes couleurs : https://padewitte.github.io/identite-portes-erdre-handball/assets/brand-tokens.json). Utilise exclusivement les logos officiels (couleur ou monochrome blanc/noir selon le fond) et les polices de la charte (Aptos Display et Aptos pour Word/PowerPoint ; Bebas Neue, Permanent Marker, Barlow et Contrail One pour le Web et Instagram). Ne mets jamais de barre épaisse colorée en haut ou sur le côté et garde des arrondis discrets (<= 9px).
+> Respecte strictement la charte graphique officielle disponible sur https://padewitte.github.io/identite-portes-erdre-handball/ (jetons et codes couleurs : https://padewitte.github.io/identite-portes-erdre-handball/assets/brand-tokens.json). Utilise exclusivement les logos officiels (couleur ou monochrome blanc/noir selon le fond) et les polices de la charte (Aptos Display et Aptos pour Word/PowerPoint ; Bebas Neue, Permanent Marker, Barlow et Contrail One pour le Web et Instagram). Ne mets jamais de barre épaisse colorée en haut ou sur le côté et garde des arrondis discrets (<= 9px). Pour les affiches (A4/A3/événements), Canva reste la référence officielle.
+
+> **Note Affiches** : Pour les affiches (événements, tournois, forums), **Canva reste la référence officielle** (`DAGxohUOlu8`, `DAHU6FAlqcY`, Brand Kit `kAFmis_DpxM`).
