@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "Charte Graphique — La Chapelaine Handball · Porterie Handball · Alliance Portes de l'Erdre",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "updated_at": "2026-12-12",
     "canva_brand_kit_id": "kAFmis_DpxM",
     "office_mode_default": "light",
@@ -63,7 +63,9 @@
       "logos": {
         "light_primary": "assets/logos/logo-chapelaine.png",
         "dark_primary": "assets/logos/logo-chapelaine.png",
-        "secondary_badges": []
+        "secondary_badges": [],
+        "monochrome_white": "assets/logos/logo-chapelaine-monochrome-blanc.png",
+        "monochrome_black": "assets/logos/logo-chapelaine-monochrome-noir.png"
       },
       "watermarks": {
         "light": "assets/watermarks/watermark-rabbit-light.png",
@@ -100,7 +102,9 @@
       "logos": {
         "light_primary": "assets/logos/logo-porterie-phb.png",
         "dark_primary": "assets/logos/logo-porterie-phb.png",
-        "secondary_badges": []
+        "secondary_badges": [],
+        "monochrome_white": "assets/logos/logo-porterie-phb-monochrome-blanc.png",
+        "monochrome_black": "assets/logos/logo-porterie-phb-monochrome-noir.png"
       },
       "watermarks": {
         "light": "assets/watermarks/watermark-phoenix-light.png",
@@ -262,7 +266,9 @@
           "assets/logos/logo-chapelaine.png",
           "assets/logos/logo-porterie-phb.png",
           "assets/logos/logo-hbc-gesvres.png"
-        ]
+        ],
+        "monochrome_white": "assets/logos/logo-hbc-gesvres-monochrome-blanc.png",
+        "monochrome_black": "assets/logos/logo-hbc-gesvres-monochrome-noir.png"
       },
       "watermarks": {
         "light": "assets/watermarks/watermark-gesvres-light.png",
@@ -402,5 +408,8 @@
       "color": "#418AB3",
       "icon": "assets/icons/venue-exterieur.svg"
     }
+  },
+  "banners": {
+    "chapelaine_helloasso": "assets/banners/banniere-chapelaine-helloasso.png"
   }
 }

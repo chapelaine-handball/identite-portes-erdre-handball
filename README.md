@@ -54,3 +54,9 @@ git push -u origin main
 2. Dans **Build and deployment → Source**, sélectionnez **GitHub Actions** *(le workflow `.github/workflows/deploy-pages.yml` déploie automatiquement le dossier `docs/` à chaque push sur `main`)*.
    *(Méthode alternative sans Actions : sélectionner **Deploy from a branch** → branche **`main`** → dossier **`/docs`**.)*
 3. Une fois le site en ligne, vérifiez que `docs/index.html` s'affiche et communiquez-nous l'URL exacte pour remplacer les références locales des skills par des liens HTTPS publics.
+
+---
+
+## Prompt générique à copier dans n'importe quelle IA
+
+> Respecte strictement la charte graphique officielle disponible sur https://padewitte.github.io/identite-portes-erdre-handball/ (jetons et codes couleurs : https://padewitte.github.io/identite-portes-erdre-handball/assets/brand-tokens.json). Utilise exclusivement les logos officiels (couleur ou monochrome blanc/noir selon le fond) et les polices de la charte (Aptos Display et Aptos pour Word/PowerPoint ; Bebas Neue, Permanent Marker, Barlow et Contrail One pour le Web et Instagram). Ne mets jamais de barre épaisse colorée en haut ou sur le côté et garde des arrondis discrets (<= 9px).

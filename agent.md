@@ -63,6 +63,9 @@ Chaque pack est **100 % indépendant** (duplication intégrale sans liens relati
 
 ---
 
+
+- **Logos monochromes & sources supplémentaires (`v1.4`)** : `logo-{chapelaine,porterie-phb,hbc-gesvres}-monochrome-{blanc,noir}.png` dans `assets/logos/` (y compris dans `2-claude/.claude/skills/`), `assets/banners/banniere-chapelaine-helloasso.png`, et sources vectorielles `.ai` dans `assets/sources/` (hors ZIP Claude/Gemini).
+
 ## 5. Protocole OBLIGATOIRE à chaque évolution du dépôt
 
 Toute modification apportée aux règles graphiques, aux scripts, aux assets ou aux modèles **DOIT** respecter intégralement la checklist ci-dessous avant tout commit :
