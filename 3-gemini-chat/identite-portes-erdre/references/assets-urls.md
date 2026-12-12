@@ -1,0 +1,53 @@
+# URLs Publiques des Assets Officiels (`https://padewitte.github.io/identite-portes-erdre-handball/`)
+
+Toutes les images ci-dessous sont hébergées en HTTPS avec support CORS (GitHub Pages).
+**Règle HTML obligatoire pour Gemini Canvas** : toujours ajouter `crossorigin="anonymous"` sur chaque balise `<img src="..." crossorigin="anonymous">` afin que le bouton d'export PNG (`html2canvas`) fonctionne sans blocage navigateur.
+
+---
+
+## 1. Logos & Liaison (`assets/logos/`)
+| Ressource | URL HTTPS directe |
+|---|---|
+| Alliance (fond sombre / Instagram) | `https://padewitte.github.io/identite-portes-erdre-handball/assets/logos/logo-alliance-dark-bg.png` |
+| Alliance (fond blanc / Word & PPTX) | `https://padewitte.github.io/identite-portes-erdre-handball/assets/logos/logo-alliance-light-bg.png` |
+| La Chapelaine Handball (Lapin) | `https://padewitte.github.io/identite-portes-erdre-handball/assets/logos/logo-chapelaine.png` |
+| Porterie Handball / PHB (Phénix) | `https://padewitte.github.io/identite-portes-erdre-handball/assets/logos/logo-porterie-phb.png` |
+| HBC Gesvres / Treillières | `https://padewitte.github.io/identite-portes-erdre-handball/assets/logos/logo-hbc-gesvres.png` |
+| Croix de liaison claire (fond sombre) | `https://padewitte.github.io/identite-portes-erdre-handball/assets/logos/cross-x-light.png` |
+| Croix de liaison foncée (fond clair) | `https://padewitte.github.io/identite-portes-erdre-handball/assets/logos/cross-x-dark.png` |
+
+## 2. Filigranes (`assets/watermarks/`)
+| Ressource | URL HTTPS directe |
+|---|---|
+| Lapin Chapelaine (fond sombre) | `https://padewitte.github.io/identite-portes-erdre-handball/assets/watermarks/watermark-rabbit-dark.png` |
+| Lapin Chapelaine (fond clair) | `https://padewitte.github.io/identite-portes-erdre-handball/assets/watermarks/watermark-rabbit-light.png` |
+| Phénix Porterie (fond sombre) | `https://padewitte.github.io/identite-portes-erdre-handball/assets/watermarks/watermark-phoenix-dark.png` |
+| Phénix Porterie (fond clair) | `https://padewitte.github.io/identite-portes-erdre-handball/assets/watermarks/watermark-phoenix-light.png` |
+| Géométrique HBC Gesvres (fond sombre) | `https://padewitte.github.io/identite-portes-erdre-handball/assets/watermarks/watermark-gesvres-dark.png` |
+| Géométrique HBC Gesvres (fond clair) | `https://padewitte.github.io/identite-portes-erdre-handball/assets/watermarks/watermark-gesvres-light.png` |
+
+## 3. Icônes de Salles & Buvette (`assets/icons/`)
+| Ressource | URL HTTPS directe |
+|---|---|
+| Gymnase La Coutancière | `https://padewitte.github.io/identite-portes-erdre-handball/assets/icons/venue-coutanciere.png` |
+| Gymnase Jean Jahan | `https://padewitte.github.io/identite-portes-erdre-handball/assets/icons/venue-jean-jahan.png` |
+| Salle Olympie (Treillières) | `https://padewitte.github.io/identite-portes-erdre-handball/assets/icons/venue-olympie.png` |
+| Match à l'extérieur | `https://padewitte.github.io/identite-portes-erdre-handball/assets/icons/venue-exterieur.png` |
+| Buvette (`Bar et restauration sur place`) | `https://padewitte.github.io/identite-portes-erdre-handball/assets/icons/icon-buvette.png` |
+
+## 4. Jetons JSON (`brand-tokens.json`) & Modèles Office (`templates/`)
+- **Jetons JSON** : `https://padewitte.github.io/identite-portes-erdre-handball/assets/brand-tokens.json`
+- **Modèles Word (`.docx`)** :
+  - `https://padewitte.github.io/identite-portes-erdre-handball/templates/word/modele-chapelaine.docx`
+  - `https://padewitte.github.io/identite-portes-erdre-handball/templates/word/modele-porterie.docx`
+  - `https://padewitte.github.io/identite-portes-erdre-handball/templates/word/modele-alliance.docx`
+  - `https://padewitte.github.io/identite-portes-erdre-handball/templates/word/modele-alliance-chapelaine.docx`
+  - `https://padewitte.github.io/identite-portes-erdre-handball/templates/word/modele-alliance-porterie.docx`
+  - `https://padewitte.github.io/identite-portes-erdre-handball/templates/word/modele-alliance-gesvres.docx`
+- **Modèles PowerPoint (`.pptx`)** :
+  - `https://padewitte.github.io/identite-portes-erdre-handball/templates/powerpoint/modele-chapelaine.pptx`
+  - `https://padewitte.github.io/identite-portes-erdre-handball/templates/powerpoint/modele-porterie.pptx`
+  - `https://padewitte.github.io/identite-portes-erdre-handball/templates/powerpoint/modele-alliance.pptx`
+  - `https://padewitte.github.io/identite-portes-erdre-handball/templates/powerpoint/modele-alliance-chapelaine.pptx`
+  - `https://padewitte.github.io/identite-portes-erdre-handball/templates/powerpoint/modele-alliance-porterie.pptx`
+  - `https://padewitte.github.io/identite-portes-erdre-handball/templates/powerpoint/modele-alliance-gesvres.pptx`

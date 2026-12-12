@@ -1,0 +1,406 @@
+{
+  "meta": {
+    "name": "Charte Graphique — La Chapelaine Handball · Porterie Handball · Alliance Portes de l'Erdre",
+    "version": "1.0.0",
+    "updated_at": "2026-12-11",
+    "canva_brand_kit_id": "kAFmis_DpxM",
+    "office_mode_default": "light",
+    "social_mode_default": "dark"
+  },
+  "typography": {
+    "office": {
+      "display": "Aptos Display",
+      "body": "Aptos",
+      "fallback": "Aptos"
+    },
+    "social": {
+      "title_display": {
+        "canva": "Bebas Neue",
+        "canva_alt": "Antonio",
+        "local_family": "Bebas Neue",
+        "local_file": "BebasNeue-Regular.ttf",
+        "weight": "Bold",
+        "transform": "uppercase"
+      },
+      "date_venue_brush": {
+        "canva": "Edo",
+        "canva_alt": "Telegraf",
+        "local_family": "Permanent Marker",
+        "local_file": "PermanentMarker-Regular.ttf",
+        "transform": "uppercase"
+      },
+      "body": {
+        "canva": "Malik",
+        "canva_alt": "Aileron",
+        "local_family": "Barlow",
+        "local_files": [
+          "Barlow-Regular.ttf",
+          "Barlow-Bold.ttf"
+        ]
+      },
+      "bonus_callout": {
+        "canva": "Contrail One",
+        "canva_alt": "More Sugar",
+        "local_family": "Contrail One",
+        "local_file": "ContrailOne-Regular.ttf"
+      }
+    }
+  },
+  "identities": {
+    "chapelaine": {
+      "id": "chapelaine",
+      "name": "La Chapelaine Handball",
+      "short_name": "La Chapelaine",
+      "parent_brand": "Club fondateur",
+      "primary": "#36A611",
+      "secondary": "#A4D233",
+      "deep_accent": "#0B4F3A",
+      "light_tint": "#F1F9EE",
+      "table_header_bg": "#36A611",
+      "table_header_fg": "#FFFFFF",
+      "social_glow_tl": "rgba(54, 166, 17, 0.55)",
+      "social_glow_br": "rgba(164, 210, 51, 0.30)",
+      "logos": {
+        "light_primary": "assets/logos/logo-chapelaine.png",
+        "dark_primary": "assets/logos/logo-chapelaine.png",
+        "secondary_badges": []
+      },
+      "watermarks": {
+        "light": "assets/watermarks/watermark-rabbit-light.png",
+        "dark": "assets/watermarks/watermark-rabbit-dark.png",
+        "position": "right"
+      },
+      "venues": [
+        "Gymnase La Coutancière",
+        "Complexe Sportif de Mazaire"
+      ],
+      "city": "La Chapelle-sur-Erdre",
+      "contact": {
+        "email": "6244021@ffhandball.net",
+        "website": "www.chapelaine-handball.fr",
+        "website_alt": "lachapelaine.clubeo.com",
+        "instagram": "@chap_handball"
+      },
+      "footer_line": "La Chapelaine Handball · La Chapelle-sur-Erdre · www.chapelaine-handball.fr · @chap_handball"
+    },
+    "porterie": {
+      "id": "porterie",
+      "name": "Porterie Handball (PHB)",
+      "short_name": "PHB",
+      "parent_brand": "Club fondateur",
+      "primary": "#F69200",
+      "secondary": "#FEC306",
+      "deep_accent": "#DF5327",
+      "light_tint": "#FFF8EB",
+      "peach_glow": "#FFD89F",
+      "table_header_bg": "#F69200",
+      "table_header_fg": "#FFFFFF",
+      "social_glow_tl": "rgba(246, 146, 0, 0.55)",
+      "social_glow_br": "rgba(254, 195, 6, 0.30)",
+      "logos": {
+        "light_primary": "assets/logos/logo-porterie-phb.png",
+        "dark_primary": "assets/logos/logo-porterie-phb.png",
+        "secondary_badges": []
+      },
+      "watermarks": {
+        "light": "assets/watermarks/watermark-phoenix-light.png",
+        "dark": "assets/watermarks/watermark-phoenix-dark.png",
+        "position": "left"
+      },
+      "venues": [
+        "Gymnase Jean Jahan",
+        "Gymnase Port Boyer"
+      ],
+      "city": "Nantes (Saint-Joseph de Porterie)",
+      "contact": {
+        "email": "porteriehandball44@gmail.com",
+        "website": "www.phb-nantes.fr",
+        "phone": "06 79 63 35 36",
+        "instagram": "@porterie_handball"
+      },
+      "footer_line": "Association Sportive Porterie Handball (PHB) · Nantes · www.phb-nantes.fr · @porterie_handball"
+    },
+    "alliance": {
+      "id": "alliance",
+      "name": "Alliance Portes de l'Erdre",
+      "short_name": "Portes de l'Erdre",
+      "parent_brand": "La Chapelaine × PHB × HBC Gesvres",
+      "primary": "#36A611",
+      "secondary": "#F69200",
+      "tertiary": "#7C3AED",
+      "magenta_gesvres": "#E5247A",
+      "away_blue": "#418AB3",
+      "deep_accent": "#111827",
+      "light_tint": "#F8FAFC",
+      "table_header_bg": "#111827",
+      "table_header_fg": "#FFFFFF",
+      "social_glow_tl": "rgba(246, 146, 0, 0.50)",
+      "social_glow_br": "rgba(54, 166, 17, 0.50)",
+      "logos": {
+        "light_primary": "assets/logos/logo-alliance-light-bg.png",
+        "dark_primary": "assets/logos/logo-alliance-dark-bg.png",
+        "secondary_badges": [
+          "assets/logos/logo-chapelaine.png",
+          "assets/logos/logo-porterie-phb.png",
+          "assets/logos/logo-hbc-gesvres.png"
+        ]
+      },
+      "watermarks": {
+        "light": "assets/watermarks/watermark-phoenix-light.png",
+        "light_right": "assets/watermarks/watermark-rabbit-light.png",
+        "dark": "assets/watermarks/watermark-phoenix-dark.png",
+        "dark_right": "assets/watermarks/watermark-rabbit-dark.png",
+        "position": "dual"
+      },
+      "venues": [
+        "Gymnase La Coutancière",
+        "Complexe Sportif de Mazaire",
+        "Gymnase Jean Jahan",
+        "Gymnase Port Boyer",
+        "Salle Olympie (Treillières)"
+      ],
+      "city": "La Chapelle-sur-Erdre · Nantes Porterie · Treillières",
+      "contact": {
+        "email": "6244021@ffhandball.net / porteriehandball44@gmail.com",
+        "website": "www.chapelaine-handball.fr · www.phb-nantes.fr",
+        "instagram": "@chap_handball · @porterie_handball"
+      },
+      "footer_line": "Alliance Portes de l'Erdre · La Chapelaine × Porterie Handball × HBC Gesvres"
+    },
+    "alliance-chapelaine": {
+      "id": "alliance-chapelaine",
+      "name": "Alliance Portes de l'Erdre — La Chapelaine",
+      "short_name": "Alliance · La Chapelaine",
+      "parent_brand": "Alliance Portes de l'Erdre",
+      "primary": "#36A611",
+      "secondary": "#A4D233",
+      "deep_accent": "#0B4F3A",
+      "light_tint": "#F1F9EE",
+      "table_header_bg": "#36A611",
+      "table_header_fg": "#FFFFFF",
+      "social_glow_tl": "rgba(54, 166, 17, 0.58)",
+      "social_glow_br": "rgba(246, 146, 0, 0.22)",
+      "logos": {
+        "light_primary": "assets/logos/logo-alliance-light-bg.png",
+        "dark_primary": "assets/logos/logo-alliance-dark-bg.png",
+        "secondary_badges": [
+          "assets/logos/logo-chapelaine.png"
+        ]
+      },
+      "watermarks": {
+        "light": "assets/watermarks/watermark-rabbit-light.png",
+        "dark": "assets/watermarks/watermark-rabbit-dark.png",
+        "position": "right"
+      },
+      "venues": [
+        "Gymnase La Coutancière",
+        "Complexe Sportif de Mazaire"
+      ],
+      "city": "La Chapelle-sur-Erdre",
+      "contact": {
+        "email": "6244021@ffhandball.net",
+        "website": "www.chapelaine-handball.fr",
+        "instagram": "@chap_handball"
+      },
+      "footer_line": "Alliance Portes de l'Erdre (pôle La Chapelaine) · La Coutancière & Mazaire · @chap_handball"
+    },
+    "alliance-porterie": {
+      "id": "alliance-porterie",
+      "name": "Alliance Portes de l'Erdre — Porterie",
+      "short_name": "Alliance · Porterie PHB",
+      "parent_brand": "Alliance Portes de l'Erdre",
+      "primary": "#F69200",
+      "secondary": "#FEC306",
+      "deep_accent": "#DF5327",
+      "light_tint": "#FFF8EB",
+      "peach_glow": "#FFD89F",
+      "table_header_bg": "#F69200",
+      "table_header_fg": "#FFFFFF",
+      "social_glow_tl": "rgba(246, 146, 0, 0.58)",
+      "social_glow_br": "rgba(54, 166, 17, 0.22)",
+      "logos": {
+        "light_primary": "assets/logos/logo-alliance-light-bg.png",
+        "dark_primary": "assets/logos/logo-alliance-dark-bg.png",
+        "secondary_badges": [
+          "assets/logos/logo-porterie-phb.png"
+        ]
+      },
+      "watermarks": {
+        "light": "assets/watermarks/watermark-phoenix-light.png",
+        "dark": "assets/watermarks/watermark-phoenix-dark.png",
+        "position": "left"
+      },
+      "venues": [
+        "Gymnase Jean Jahan",
+        "Gymnase Port Boyer"
+      ],
+      "city": "Nantes (Saint-Joseph de Porterie)",
+      "contact": {
+        "email": "porteriehandball44@gmail.com",
+        "website": "www.phb-nantes.fr",
+        "instagram": "@porterie_handball"
+      },
+      "footer_line": "Alliance Portes de l'Erdre (pôle Porterie PHB) · Jean Jahan & Port Boyer · @porterie_handball"
+    },
+    "alliance-gesvres": {
+      "id": "alliance-gesvres",
+      "name": "Alliance Portes de l'Erdre — HBC Gesvres / Treillières",
+      "short_name": "Alliance · HBC Gesvres",
+      "parent_brand": "Alliance Portes de l'Erdre × HBC Gesvres",
+      "primary": "#7C3AED",
+      "secondary": "#E5247A",
+      "deep_accent": "#5B21B6",
+      "light_tint": "#F5F0FF",
+      "table_header_bg": "#7C3AED",
+      "table_header_fg": "#FFFFFF",
+      "social_glow_tl": "rgba(124, 58, 237, 0.58)",
+      "social_glow_br": "rgba(229, 36, 122, 0.35)",
+      "logos": {
+        "light_primary": "assets/logos/logo-alliance-light-bg.png",
+        "dark_primary": "assets/logos/logo-alliance-dark-bg.png",
+        "secondary_badges": [
+          "assets/logos/logo-chapelaine.png",
+          "assets/logos/logo-porterie-phb.png",
+          "assets/logos/logo-hbc-gesvres.png"
+        ]
+      },
+      "watermarks": {
+        "light": "assets/watermarks/watermark-gesvres-light.png",
+        "dark": "assets/watermarks/watermark-gesvres-dark.png",
+        "position": "right"
+      },
+      "venues": [
+        "Salle Olympie (Treillières)"
+      ],
+      "city": "Treillières",
+      "contact": {
+        "email": "6244021@ffhandball.net / porteriehandball44@gmail.com",
+        "website": "www.chapelaine-handball.fr · www.phb-nantes.fr",
+        "instagram": "@chap_handball · @porterie_handball"
+      },
+      "footer_line": "Alliance Portes de l'Erdre × HBC Gesvres (Treillières) · Salle Olympie"
+    }
+  },
+  "semantic_colors": {
+    "win": "#36A611",
+    "loss": "#EF4444",
+    "draw": "#FFFFFF",
+    "away": "#418AB3",
+    "neutral_dark": "#111827",
+    "neutral_muted": "#5E5E5E",
+    "border_light": "#E5E7EB",
+    "surface_light": "#F8FAFC"
+  },
+  "monthly_accents": {
+    "septembre": {
+      "accent": "#818CF8",
+      "roman": "I"
+    },
+    "octobre": {
+      "accent": "#F43F8E",
+      "roman": "II"
+    },
+    "novembre": {
+      "accent": "#38BDF8",
+      "roman": "III"
+    },
+    "decembre": {
+      "accent": "#F87171",
+      "roman": "IV"
+    },
+    "janvier": {
+      "accent": "#22D3EE",
+      "roman": "V"
+    },
+    "fevrier": {
+      "accent": "#FBBF24",
+      "roman": "VI"
+    },
+    "mars": {
+      "accent": "#34D399",
+      "roman": "VII"
+    },
+    "avril": {
+      "accent": "#C084FC",
+      "roman": "VIII"
+    },
+    "mai": {
+      "accent": "#FB923C",
+      "roman": "IX"
+    },
+    "juin": {
+      "accent": "#A4D233",
+      "roman": "X"
+    }
+  },
+  "event_themes": {
+    "coupe": {
+      "accent": "#FEC306",
+      "secondary": "#F69200",
+      "label": "COUPE"
+    },
+    "octobre-rose": {
+      "accent": "#EC4899",
+      "secondary": "#F472B6",
+      "label": "OCTOBRE ROSE"
+    },
+    "noel": {
+      "accent": "#DC2626",
+      "secondary": "#FEC306",
+      "label": "NOËL"
+    },
+    "tour-noir": {
+      "accent": "#39FF14",
+      "secondary": "#FF6B00",
+      "label": "TOUR'NOIR"
+    },
+    "trophee-patrick": {
+      "accent": "#36A611",
+      "secondary": "#A4D233",
+      "label": "TROPHÉE PATRICK"
+    },
+    "vide-grenier": {
+      "accent": "#36A611",
+      "secondary": "#F69200",
+      "label": "VIDE-GRENIER"
+    }
+  },
+  "venues": {
+    "coutanciere": {
+      "label": "Gymnase La Coutancière",
+      "city": "La Chapelle-sur-Erdre",
+      "color": "#36A611",
+      "icon": "assets/icons/venue-coutanciere.svg"
+    },
+    "mazaire": {
+      "label": "Complexe Sportif de Mazaire",
+      "city": "La Chapelle-sur-Erdre",
+      "color": "#36A611",
+      "icon": "assets/icons/venue-coutanciere.svg"
+    },
+    "jean-jahan": {
+      "label": "Gymnase Jean Jahan",
+      "city": "Nantes · Saint-Joseph de Porterie",
+      "color": "#F69200",
+      "icon": "assets/icons/venue-jean-jahan.svg"
+    },
+    "port-boyer": {
+      "label": "Gymnase Port Boyer",
+      "city": "Nantes · Porterie",
+      "color": "#F69200",
+      "icon": "assets/icons/venue-jean-jahan.svg"
+    },
+    "olympie": {
+      "label": "Salle Olympie",
+      "city": "Treillières",
+      "color": "#7C3AED",
+      "icon": "assets/icons/venue-olympie.svg"
+    },
+    "exterieur": {
+      "label": "Match à l'Extérieur",
+      "city": "Déplacement",
+      "color": "#418AB3",
+      "icon": "assets/icons/venue-exterieur.svg"
+    }
+  }
+}

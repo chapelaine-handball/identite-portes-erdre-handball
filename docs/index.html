@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Identité Graphique — La Chapelaine · Porterie (PHB) · Alliance Portes de l'Erdre</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --dark: #0D1117;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --chap: #36A611;
+      --chap-lime: #A4D233;
+      --phb: #F69200;
+      --phb-gold: #FEC306;
+      --gesvres: #7C3AED;
+      --gesvres-mag: #E5247A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.5;
+    }
+    header.hero {
+      background: radial-gradient(circle at 12% 15%, rgba(54,166,17,0.32), transparent 42%),
+                  radial-gradient(circle at 88% 85%, rgba(246,146,0,0.30), transparent 45%),
+                  var(--dark);
+      color: #FFFFFF;
+      padding: 40px 24px 44px;
+      border-bottom: 4px solid transparent;
+      border-image: linear-gradient(90deg, var(--chap), var(--phb), var(--gesvres)) 1;
+    }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+    .hero-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+    .hero-brand { display: flex; align-items: center; gap: 20px; }
+    .hero-brand img { height: 74px; width: auto; }
+    .hero-kicker {
+      font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      color: #A4D233; margin-bottom: 4px;
+    }
+    .hero h1 { font-size: clamp(22px, 3vw, 32px); font-weight: 800; line-height: 1.15; }
+    .hero p { color: #CBD5E1; margin-top: 6px; max-width: 680px; font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: none; transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-chap { background: var(--chap); color: #FFFFFF; }
+    .btn-phb { background: var(--phb); color: #111827; }
+    .btn-outline { background: rgba(255,255,255,0.10); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.22); }
+    .btn-copy {
+      background: #F1F5F9; color: #0F172A; border: 1px solid var(--border);
+      padding: 6px 12px; font-size: 12px; border-radius: 8px; font-weight: 600; cursor: pointer;
+    }
+    .btn-copy:hover { background: #E2E8F0; }
+
+    main { padding: 36px 0 60px; }
+    section { margin-bottom: 44px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+    .section-head h2 { font-size: 21px; font-weight: 800; }
+    .section-head span { font-size: 13px; color: var(--muted); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); display: flex; flex-direction: column; gap: 10px;
+    }
+    .profile-card { border-top: 5px solid var(--accent, var(--chap)); }
+    .profile-title { font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: space-between; }
+    .tag { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; background: #F1F5F9; padding: 2px 8px; border-radius: 999px; color: #334155; }
+    .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+    .swatch { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-family: monospace; background: #F8FAFC; border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.12); }
+
+    .asset-preview {
+      height: 110px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      padding: 12px; border: 1px solid var(--border);
+    }
+    .bg-dark { background: #0B0F17; }
+    .bg-light { background: #FFFFFF; }
+    .bg-checker { background: repeating-conic-gradient(#E2E8F0 0% 25%, #FFFFFF 0% 50%) 50% / 16px 16px; }
+    .asset-preview img { max-height: 86px; max-width: 100%; object-fit: contain; }
+    .asset-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .asset-name { font-weight: 700; font-size: 13px; word-break: break-word; }
+    .asset-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .link-dl { font-size: 12px; font-weight: 600; color: #2563EB; text-decoration: none; }
+    .link-dl:hover { text-decoration: underline; }
+    code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.92em; background: rgba(148,163,184,0.18); padding: 1px 5px; border-radius: 4px; }
+
+    .tpl-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .tpl-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: #FFFFFF;
+    }
+    .tpl-item span { font-size: 14px; font-weight: 600; }
+    footer { text-align: center; padding: 24px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); background: #FFFFFF; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-brand">
+        <img src="./assets/logos/logo-alliance-dark-bg.png" alt="Logo Alliance Portes de l'Erdre">
+        <div>
+          <div class="hero-kicker">Charte Graphique &amp; Ressources Publiques</div>
+          <h1>La Chapelaine · Porterie (PHB) · Alliance Portes de l'Erdre</h1>
+          <p>Hub officiel des logos, filigranes, icônes de salles, jetons JSON (<code>brand-tokens.json</code>), modèles Office et Skills IA prêts à importer.</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-chap" href="./downloads/identite-portes-erdre-gemini-skill.zip">Skill Gemini (.zip)</a>
+        <a class="btn btn-phb" href="./downloads/identite-portes-erdre-claude-skill.zip">Skill Claude (.zip)</a>
+        <a class="btn btn-outline" href="./assets/brand-tokens.json">brand-tokens.json</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <div class="section-head">
+        <h2>1. Les 6 Profils Officiels</h2>
+        <span>Couleurs, salles &amp; contacts</span>
+      </div>
+      <div class="grid-3">
+        <article class="card profile-card" style="--accent:#36A611;">
+          <div class="profile-title">La Chapelaine Handball <span class="tag">chapelaine</span></div>
+          <div class="swatches">
+            <span class="swatch"><span class="dot" style="background:#36A611;"></span>#36A611</span>
+            <span class="swatch"><span class="dot" style="background:#A4D233;"></span>#A4D233</span>
+            <span class="swatch"><span class="dot" style="background:#0B4F3A;"></span>#0B4F3A</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);">La Coutancière · Mazaire · <code>@chap_handball</code> · <code>6244021@ffhandball.net</code></p>
+        </article>
+
+        <article class="card profile-card" style="--accent:#F69200;">
+          <div class="profile-title">Porterie Handball (PHB) <span class="tag">porterie</span></div>
+          <div class="swatches">
+            <span class="swatch"><span class="dot" style="background:#F69200;"></span>#F69200</span>
+            <span class="swatch"><span class="dot" style="background:#FEC306;"></span>#FEC306</span>
+            <span class="swatch"><span class="dot" style="background:#DF5327;"></span>#DF5327</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);">Jean Jahan · Port Boyer · <code>@porterie_handball</code> · <code>porteriehandball44@gmail.com</code></p>
+        </article>
+
+        <article class="card profile-card" style="--accent:#111827;">
+          <div class="profile-title">Alliance Portes de l'Erdre <span class="tag">alliance</span></div>
+          <div class="swatches">
+            <span class="swatch"><span class="dot" style="background:#36A611;"></span>#36A611</span>
+            <span class="swatch"><span class="dot" style="background:#F69200;"></span>#F69200</span>
+            <span class="swatch"><span class="dot" style="background:#418AB3;"></span>#418AB3</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);">Programme du week-end multi-salles, résultats du mois, communication commune.</p>
+        </article>
+
+        <article class="card profile-card" style="--accent:#36A611;">
+          <div class="profile-title">Alliance → Chapelaine <span class="tag">alliance-chapelaine</span></div>
+          <div class="swatches">
+            <span class="swatch"><span class="dot" style="background:#36A611;"></span>#36A611</span>
+            <span class="swatch"><span class="dot" style="background:#F1F9EE;"></span>#F1F9EE</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);">Logo Alliance + rappel blason Chapelaine · Matchs à La Coutancière / Mazaire.</p>
+        </article>
+
+        <article class="card profile-card" style="--accent:#F69200;">
+          <div class="profile-title">Alliance → Porterie <span class="tag">alliance-porterie</span></div>
+          <div class="swatches">
+            <span class="swatch"><span class="dot" style="background:#F69200;"></span>#F69200</span>
+            <span class="swatch"><span class="dot" style="background:#FEC306;"></span>#FEC306</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);">Logo Alliance + rappel PHB · Matchs à Jean Jahan / Port Boyer.</p>
+        </article>
+
+        <article class="card profile-card" style="--accent:#7C3AED;">
+          <div class="profile-title">Entente HBC Gesvres <span class="tag">alliance-gesvres</span></div>
+          <div class="swatches">
+            <span class="swatch"><span class="dot" style="background:#7C3AED;"></span>#7C3AED</span>
+            <span class="swatch"><span class="dot" style="background:#E5247A;"></span>#E5247A</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);">Tri-blasons Chapelaine × PHB × HBC Gesvres · Salle Olympie (Treillières).</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>2. Logos &amp; Blasons Officiels (URLs directes)</h2>
+        <span>Cliquez sur « Copier l'URL » pour l'utiliser dans Canvas / Canva / Docs</span>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="asset-preview bg-dark"><img src="./assets/logos/logo-alliance-dark-bg.png" alt="Logo Alliance fond sombre"></div>
+          <div class="asset-meta"><span class="asset-name">logo-alliance-dark-bg.png</span></div>
+          <div class="asset-actions">
+            <button class="btn-copy" onclick="copyAssetUrl('./assets/logos/logo-alliance-dark-bg.png', this)">Copier l'URL</button>
+            <a class="link-dl" href="./assets/logos/logo-alliance-dark-bg.png" download>Télécharger</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="asset-preview bg-light"><img src="./assets/logos/logo-alliance-light-bg.png" alt="Logo Alliance fond clair"></div>
+          <div class="asset-meta"><span class="asset-name">logo-alliance-light-bg.png</span></div>
+          <div class="asset-actions">
+            <button class="btn-copy" onclick="copyAssetUrl('./assets/logos/logo-alliance-light-bg.png', this)">Copier l'URL</button>
+            <a class="link-dl" href="./assets/logos/logo-alliance-light-bg.png" download>Télécharger</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="asset-preview bg-checker"><img src="./assets/logos/logo-chapelaine.png" alt="Logo La Chapelaine"></div>
+          <div class="asset-meta"><span class="asset-name">logo-chapelaine.png</span></div>
+          <div class="asset-actions">
+            <button class="btn-copy" onclick="copyAssetUrl('./assets/logos/logo-chapelaine.png', this)">Copier l'URL</button>
+            <a class="link-dl" href="./assets/logos/logo-chapelaine.png" download>Télécharger</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="asset-preview bg-checker"><img src="./assets/logos/logo-porterie-phb.png" alt="Logo Porterie PHB"></div>
+          <div class="asset-meta"><span class="asset-name">logo-porterie-phb.png</span></div>
+          <div class="asset-actions">
+            <button class="btn-copy" onclick="copyAssetUrl('./assets/logos/logo-porterie-phb.png', this)">Copier l'URL</button>
+            <a class="link-dl" href="./assets/logos/logo-porterie-phb.png" download>Télécharger</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="asset-preview bg-checker"><img src="./assets/logos/logo-hbc-gesvres.png" alt="Logo HBC Gesvres"></div>
+          <div class="asset-meta"><span class="asset-name">logo-hbc-gesvres.png</span></div>
+          <div class="asset-actions">
+            <button class="btn-copy" onclick="copyAssetUrl('./assets/logos/logo-hbc-gesvres.png', this)">Copier l'URL</button>
+            <a class="link-dl" href="./assets/logos/logo-hbc-gesvres.png" download>Télécharger</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="asset-preview bg-dark"><img src="./assets/logos/cross-x-light.png" alt="Croix liaison claire"></div>
+          <div class="asset-meta"><span class="asset-name">cross-x-light.png</span></div>
+          <div class="asset-actions">
+            <button class="btn-copy" onclick="copyAssetUrl('./assets/logos/cross-x-light.png', this)">Copier l'URL</button>
+            <a class="link-dl" href="./assets/logos/cross-x-light.png" download>Télécharger</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="asset-preview bg-light"><img src="./assets/logos/cross-x-dark.png" alt="Croix liaison foncée"></div>
+          <div class="asset-meta"><span class="asset-name">cross-x-dark.png</span></div>
+          <div class="asset-actions">
+            <button class="btn-copy" onclick="copyAssetUrl('./assets/logos/cross-x-dark.png', this)">Copier l'URL</button>
+            <a class="link-dl" href="./assets/logos/cross-x-dark.png" download>Télécharger</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>3. Filigranes &amp; Icônes de Salles</h2>
+        <span>Fonds sombres (Instagram) &amp; fonds clairs (Word / PPTX)</span>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="asset-preview bg-dark"><img src="./assets/watermarks/watermark-rabbit-dark.png" alt="Filigrane Lapin sombre"></div>
+          <div class="asset-meta"><span class="asset-name">watermark-rabbit-dark.png</span></div>
+          <div class="asset-actions"><button class="btn-copy" onclick="copyAssetUrl('./assets/watermarks/watermark-rabbit-dark.png', this)">Copier l'URL</button></div>
+        </div>
+        <div class="card">
+          <div class="asset-preview bg-light"><img src="./assets/watermarks/watermark-rabbit-light.png" alt="Filigrane Lapin clair"></div>
+          <div class="asset-meta"><span class="asset-name">watermark-rabbit-light.png</span></div>
+          <div class="asset-actions"><button class="btn-copy" onclick="copyAssetUrl('./assets/watermarks/watermark-rabbit-light.png', this)">Copier l'URL</button></div>
+        </div>
+        <div class="card">
+          <div class="asset-preview bg-dark"><img src="./assets/watermarks/watermark-phoenix-dark.png" alt="Filigrane Phénix sombre"></div>
+          <div class="asset-meta"><span class="asset-name">watermark-phoenix-dark.png</span></div>
+          <div class="asset-actions"><button class="btn-copy" onclick="copyAssetUrl('./assets/watermarks/watermark-phoenix-dark.png', this)">Copier l'URL</button></div>
+        </div>
+        <div class="card">
+          <div class="asset-preview bg-light"><img src="./assets/watermarks/watermark-phoenix-light.png" alt="Filigrane Phénix clair"></div>
+          <div class="asset-meta"><span class="asset-name">watermark-phoenix-light.png</span></div>
+          <div class="asset-actions"><button class="btn-copy" onclick="copyAssetUrl('./assets/watermarks/watermark-phoenix-light.png', this)">Copier l'URL</button></div>
+        </div>
+        <div class="card">
+          <div class="asset-preview bg-dark"><img src="./assets/watermarks/watermark-gesvres-dark.png" alt="Filigrane Gesvres sombre"></div>
+          <div class="asset-meta"><span class="asset-name">watermark-gesvres-dark.png</span></div>
+          <div class="asset-actions"><button class="btn-copy" onclick="copyAssetUrl('./assets/watermarks/watermark-gesvres-dark.png', this)">Copier l'URL</button></div>
+        </div>
+        <div class="card">
+          <div class="asset-preview bg-light"><img src="./assets/watermarks/watermark-gesvres-light.png" alt="Filigrane Gesvres clair"></div>
+          <div class="asset-meta"><span class="asset-name">watermark-gesvres-light.png</span></div>
+          <div class="asset-actions"><button class="btn-copy" onclick="copyAssetUrl('./assets/watermarks/watermark-gesvres-light.png', this)">Copier l'URL</button></div>
+        </div>
+        <div class="card">
+          <div class="asset-preview bg-dark"><img src="./assets/icons/venue-coutanciere.png" alt="Icône La Coutancière"></div>
+          <div class="asset-meta"><span class="asset-name">venue-coutanciere.png</span></div>
+          <div class="asset-actions"><button class="btn-copy" onclick="copyAssetUrl('./assets/icons/venue-coutanciere.png', this)">Copier l'URL</button></div>
+        </div>
+        <div class="card">
+          <div class="asset-preview bg-dark"><img src="./assets/icons/venue-jean-jahan.png" alt="Icône Jean Jahan"></div>
+          <div class="asset-meta"><span class="asset-name">venue-jean-jahan.png</span></div>
+          <div class="asset-actions"><button class="btn-copy" onclick="copyAssetUrl('./assets/icons/venue-jean-jahan.png', this)">Copier l'URL</button></div>
+        </div>
+        <div class="card">
+          <div class="asset-preview bg-dark"><img src="./assets/icons/venue-olympie.png" alt="Icône Salle Olympie"></div>
+          <div class="asset-meta"><span class="asset-name">venue-olympie.png</span></div>
+          <div class="asset-actions"><button class="btn-copy" onclick="copyAssetUrl('./assets/icons/venue-olympie.png', this)">Copier l'URL</button></div>
+        </div>
+        <div class="card">
+          <div class="asset-preview bg-dark"><img src="./assets/icons/venue-exterieur.png" alt="Icône Extérieur"></div>
+          <div class="asset-meta"><span class="asset-name">venue-exterieur.png</span></div>
+          <div class="asset-actions"><button class="btn-copy" onclick="copyAssetUrl('./assets/icons/venue-exterieur.png', this)">Copier l'URL</button></div>
+        </div>
+        <div class="card">
+          <div class="asset-preview bg-dark"><img src="./assets/icons/icon-buvette.png" alt="Icône Buvette"></div>
+          <div class="asset-meta"><span class="asset-name">icon-buvette.png</span></div>
+          <div class="asset-actions"><button class="btn-copy" onclick="copyAssetUrl('./assets/icons/icon-buvette.png', this)">Copier l'URL</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>4. Modèles Word (.docx) &amp; PowerPoint (.pptx)</h2>
+        <span>Mode Clair #FFFFFF · Polices natives Aptos Display + Aptos</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="profile-title">Modèles Word (<code>.docx</code>)</div>
+          <ul class="tpl-list">
+            <li class="tpl-item"><span>La Chapelaine</span><a class="link-dl" href="./templates/word/modele-chapelaine.docx" download>Télécharger</a></li>
+            <li class="tpl-item"><span>Porterie (PHB)</span><a class="link-dl" href="./templates/word/modele-porterie.docx" download>Télécharger</a></li>
+            <li class="tpl-item"><span>Alliance Globale</span><a class="link-dl" href="./templates/word/modele-alliance.docx" download>Télécharger</a></li>
+            <li class="tpl-item"><span>Alliance → Chapelaine</span><a class="link-dl" href="./templates/word/modele-alliance-chapelaine.docx" download>Télécharger</a></li>
+            <li class="tpl-item"><span>Alliance → Porterie</span><a class="link-dl" href="./templates/word/modele-alliance-porterie.docx" download>Télécharger</a></li>
+            <li class="tpl-item"><span>Alliance → HBC Gesvres</span><a class="link-dl" href="./templates/word/modele-alliance-gesvres.docx" download>Télécharger</a></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="profile-title">Modèles PowerPoint (<code>.pptx</code>)</div>
+          <ul class="tpl-list">
+            <li class="tpl-item"><span>La Chapelaine</span><a class="link-dl" href="./templates/powerpoint/modele-chapelaine.pptx" download>Télécharger</a></li>
+            <li class="tpl-item"><span>Porterie (PHB)</span><a class="link-dl" href="./templates/powerpoint/modele-porterie.pptx" download>Télécharger</a></li>
+            <li class="tpl-item"><span>Alliance Globale</span><a class="link-dl" href="./templates/powerpoint/modele-alliance.pptx" download>Télécharger</a></li>
+            <li class="tpl-item"><span>Alliance → Chapelaine</span><a class="link-dl" href="./templates/powerpoint/modele-alliance-chapelaine.pptx" download>Télécharger</a></li>
+            <li class="tpl-item"><span>Alliance → Porterie</span><a class="link-dl" href="./templates/powerpoint/modele-alliance-porterie.pptx" download>Télécharger</a></li>
+            <li class="tpl-item"><span>Alliance → HBC Gesvres</span><a class="link-dl" href="./templates/powerpoint/modele-alliance-gesvres.pptx" download>Télécharger</a></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="profile-title">Packs Skills IA</div>
+          <ul class="tpl-list">
+            <li class="tpl-item"><span>Skill Gemini (<code>gemini.google.com</code>)</span><a class="link-dl" href="./downloads/identite-portes-erdre-gemini-skill.zip" download>ZIP</a></li>
+            <li class="tpl-item"><span>Skill Claude (<code>claude.ai</code>)</span><a class="link-dl" href="./downloads/identite-portes-erdre-claude-skill.zip" download>ZIP</a></li>
+            <li class="tpl-item"><span>Jetons JSON officiels</span><a class="link-dl" href="./assets/brand-tokens.json" download>JSON</a></li>
+          </ul>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;">Dossier <code>1-antigravity/</code> disponible dans le dépôt Git pour les utilisateurs Antigravity.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Portes de l'Erdre Handball · La Chapelaine · Porterie Handball (PHB) · Alliance · HBC Gesvres
+  </footer>
+
+  <script>
+    function copyAssetUrl(relPath, btn) {
+      const fullUrl = new URL(relPath, window.location.href).href;
+      navigator.clipboard.writeText(fullUrl).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Copié !";
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+      });
+    }
+  </script>
+</body>
+</html>

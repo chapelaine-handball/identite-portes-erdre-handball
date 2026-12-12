@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Visuel Instagram — Portes de l'Erdre Handball</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;700&family=Contrail+One&family=Permanent+Marker&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #111827; font-family: 'Barlow', sans-serif; color: #FFFFFF;
+    display: flex; flex-direction: column; align-items: center; padding: 24px; gap: 16px;
+  }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center;
+    background: #1F2937; padding: 12px 18px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12);
+  }
+  .btn {
+    background: #36A611; color: #FFFFFF; border: none; padding: 11px 20px; border-radius: 999px;
+    font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn-secondary { background: #374151; border: 1px solid rgba(255,255,255,0.2); }
+  input[type="file"] { display: none; }
+
+  /* Format Publication = 1080x1350 | Format Story = 1080x1920 (avec classe .story) */
+  #poster-canvas {
+    position: relative; width: 1080px; height: 1350px; background: #000000; overflow: hidden;
+    padding: 52px 54px 48px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  #poster-canvas.story {
+    height: 1920px; padding: 195px 60px 225px;
+  }
+  .glow-tl {
+    position: absolute; top: -180px; left: -180px; width: 720px; height: 720px;
+    background: radial-gradient(circle, rgba(54,166,17,0.42), transparent 68%); pointer-events: none;
+  }
+  .glow-br {
+    position: absolute; bottom: -180px; right: -180px; width: 760px; height: 760px;
+    background: radial-gradient(circle, rgba(246,146,0,0.42), transparent 68%); pointer-events: none;
+  }
+  .watermark {
+    position: absolute; right: -40px; top: 18%; width: 66%; opacity: 0.72; pointer-events: none; z-index: 1;
+  }
+  .top-row { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; }
+  .brand-stack { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  #club-logo-slot img { max-height: 86px; max-width: 340px; object-fit: contain; }
+  .badges-row { display: flex; align-items: center; gap: 10px; }
+  .badges-row img { height: 42px; width: auto; object-fit: contain; }
+  .gd-title { text-align: right; font-family: 'Bebas Neue', sans-serif; font-size: 104px; line-height: 0.88; }
+  .gd-title .accent { color: #36A611; }
+  .center-meta { position: relative; z-index: 2; text-align: center; margin-top: 12px; }
+  .date-brush { font-family: 'Permanent Marker', cursive; font-size: 52px; color: #FFFFFF; }
+  .gym-kicker { font-family: 'Bebas Neue', sans-serif; font-size: 34px; color: #D1D5DB; letter-spacing: 2px; margin-top: 12px; }
+  .venue-brush { font-family: 'Permanent Marker', cursive; font-size: 44px; color: #36A611; margin-top: 4px; }
+  .cards { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 18px; }
+  .match-card {
+    background: rgba(17,24,39,0.84); border: 1px solid rgba(255,255,255,0.16);
+    border-left: 10px solid #36A611; border-radius: 18px; padding: 24px 32px;
+  }
+  .match-time { font-family: 'Bebas Neue', sans-serif; font-size: 58px; line-height: 1; }
+  .match-team { font-weight: 700; font-size: 24px; color: #36A611; text-transform: uppercase; margin-top: 4px; }
+  .match-vs { font-weight: 700; font-size: 32px; color: #F9FAFB; margin-top: 6px; }
+  .footer { position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .bonus { font-family: 'Contrail One', sans-serif; font-size: 32px; color: #FFFFFF; }
+  .buvette {
+    display: inline-flex; align-items: center; gap: 10px; padding: 12px 28px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(254,195,6,0.55);
+    color: #FDE68A; font-weight: 700; font-size: 20px; letter-spacing: 1px;
+  }
+  .buvette img { width: 28px; height: 28px; object-fit: contain; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+  <div class="toolbar">
+    <label class="btn btn-secondary" for="logo-input">Remplacer le logo (PNG local)</label>
+    <input id="logo-input" type="file" accept="image/png" onchange="loadClubLogo(event)">
+    <button class="btn" onclick="exportPng()">Télécharger en PNG (1080px)</button>
+  </div>
+
+  <div id="poster-canvas">
+    <div class="glow-tl"></div>
+    <div class="glow-br"></div>
+    <img class="watermark" src="https://padewitte.github.io/identite-portes-erdre-handball/assets/watermarks/watermark-rabbit-dark.png" alt="" crossorigin="anonymous">
+
+    <div class="top-row">
+      <div class="brand-stack">
+        <div id="club-logo-slot">
+          <img src="https://padewitte.github.io/identite-portes-erdre-handball/assets/logos/logo-alliance-dark-bg.png" alt="Alliance Portes de l'Erdre" crossorigin="anonymous">
+        </div>
+        <div class="badges-row">
+          <img src="https://padewitte.github.io/identite-portes-erdre-handball/assets/logos/logo-chapelaine.png" alt="La Chapelaine Handball" crossorigin="anonymous">
+        </div>
+      </div>
+      <div class="gd-title">GAME<br><span class="accent">DAY</span></div>
+    </div>
+
+    <div class="center-meta">
+      <div class="date-brush">SAMEDI 25/01</div>
+      <div class="gym-kicker">GYMNASE</div>
+      <div class="venue-brush">LA COUTANCIÈRE</div>
+    </div>
+
+    <div class="cards">
+      <div class="match-card">
+        <div class="match-time">20H30</div>
+        <div class="match-team">SM1 - HONNEUR RÉGION</div>
+        <div class="match-vs">VS UNION SUD MAYENNE 3</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="bonus">Début de la phase retour</div>
+      <div class="buvette">
+        <img src="https://padewitte.github.io/identite-portes-erdre-handball/assets/icons/icon-buvette.png" alt="" crossorigin="anonymous">
+        <span>BAR ET RESTAURATION SUR PLACE</span>
+      </div>
+    </div>
+  </div>
+
+<script>
+function loadClubLogo(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const slot = document.getElementById('club-logo-slot');
+    slot.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = e.target.result;
+    img.alt = 'Logo officiel du club';
+    slot.appendChild(img);
+  };
+  reader.readAsDataURL(file);
+}
+
+async function exportPng() {
+  const el = document.getElementById('poster-canvas');
+  const canvas = await html2canvas(el, { scale: 1, backgroundColor: '#000000', useCORS: true });
+  const link = document.createElement('a');
+  link.download = 'visuel-instagram-1080.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+</script>
+</body>
+</html>
