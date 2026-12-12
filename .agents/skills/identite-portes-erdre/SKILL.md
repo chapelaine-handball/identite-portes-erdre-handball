@@ -23,7 +23,7 @@ Consulter `references/schemas-json.md`, écrire `spec.json` puis exécuter depui
   ```powershell
   python 1-antigravity/scripts/generate_docx.py --input spec.json --output sortie.docx
   ```
-- **PowerPoint (`.pptx`, 16:9 Mode Clair `#FFFFFF`, option `--dark-cover`)** :
+- **PowerPoint (`.pptx`, 16:9 Mode Clair `#FFFFFF`, thème natif & 9 dispositions intégrées, en-têtes/pieds de page compacts, option `--dark-cover`)** :
   ```powershell
   python 1-antigravity/scripts/generate_pptx.py --input spec.json --output sortie.pptx
   ```

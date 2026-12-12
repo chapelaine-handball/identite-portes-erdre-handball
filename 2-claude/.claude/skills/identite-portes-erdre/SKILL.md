@@ -25,7 +25,7 @@ Consulter `assets/brand-tokens.json` et `references/charte-graphique.md` :
      ```bash
      python3 scripts/generate_docx.py --input spec.json --output document.docx
      ```
-   - **PowerPoint (`.pptx`, 16:9 Mode Clair `#FFFFFF`, option `--dark-cover`)** :
+   - **PowerPoint (`.pptx`, 16:9 Mode Clair `#FFFFFF`, thème natif & 9 dispositions intégrées, en-têtes/pieds de page compacts, option `--dark-cover`)** :
      ```bash
      python3 scripts/generate_pptx.py --input spec.json --output presentation.pptx
      ```

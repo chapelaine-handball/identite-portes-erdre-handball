@@ -9,7 +9,7 @@ Ce fichier résume les décisions prises tout au long de la conception du systè
 Ce dépôt est issu d'un audit complet des ressources graphiques des deux dernières années (2024–2027) :
 - **Canva** : Brand Kit officiel `kAFmis_DpxM`, charte `DAHdbNEMcgI`, modèle maître Instagram 25–27 `DAGiAK4IEFo` (39 pages, `1080×1350`), stories `DAGT1IzhKUs` (20 pages, `9:16`), carrés `DAGxoqUh1sM`, modèles commentés `DAGc285TLmQ` / `DAGc242ob5E`, portraits `DAHXEuAKoW8`, recrutement `DAHT-bg5uc0`, inscriptions `DAHT-do5Cms`, affiches `DAGxohUOlu8`, flyer PHB `DAGxc9iLDBM`, Tour'Noir `DAHU6FAlqcY`, dossier `logos club` `FAFT1JEoUWk` (`HBC Gesvres` = `MAG3vpoawM0`).
 - **Instagram** : `@chap_handball` (La Chapelaine Handball) et `@porterie_handball` (Porterie Handball / PHB).
-- **Master PowerPoint de référence** : base bureautique 16:9 harmonisée en **Mode Clair `#FFFFFF` prioritaire** pour l'impression (option `--dark-cover` disponible sur PowerPoint).
+- **Master PowerPoint de référence** : base bureautique 16:9 harmonisée en **Mode Clair `#FFFFFF` prioritaire** pour l'impression (option `--dark-cover` disponible sur PowerPoint), avec **thème natif intégré par profil** (`theme1.xml`, Masque des diapositives, 9 dispositions en français prêtes pour « Nouvelle diapositive ») et **en-têtes/pieds de page compacts** (`+35 %` de surface de contenu).
 - **Hébergement GitHub Pages public** : `https://padewitte.github.io/identite-portes-erdre-handball/` (déployé depuis `docs/` via `.github/workflows/deploy-pages.yml`).
 
 ---
