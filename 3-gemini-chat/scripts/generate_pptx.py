@@ -128,6 +128,15 @@ def send_shape_to_back(container, shape) -> None:
         grp.addnext(el)
 
 
+def clear_table_cell_borders(cell) -> None:
+    """Supprime toutes les bordures d'une cellule de tableau PowerPoint (zéro bord solid)."""
+    tcPr = cell._tc.get_or_add_tcPr()
+    for tag in ("lnL", "lnR", "lnT", "lnB"):
+        for node in tcPr.findall(f"{{{A_NS}}}{tag}"):
+            tcPr.remove(node)
+        tcPr.append(parse_xml(f'<a:{tag} {nsdecls("a")}><a:noFill/></a:{tag}>'))
+
+
 def disable_shadow(shape) -> None:
     """Supprime l'ombre portée par défaut des formes PowerPoint pour des filets et aplats nets."""
     shape.shadow.inherit = False
@@ -1013,9 +1022,9 @@ def render_slide(prs: Presentation, spec: dict[str, Any], profile: dict[str, Any
             card = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(0.90), Inches(6.12), Inches(6.16))
             card.adjustments[0] = 0.015
             card.fill.solid()
-            card.fill.fore_color.rgb = rgb(profile["light_tint"] if c_idx == 0 else "#F8FAFC")
-            card.line.color.rgb = rgb("#E5E7EB")
-            card.line.width = Pt(1)
+            col2_bg = "#E8EEF5" if profile["light_tint"].upper() == "#F1F5F9" else "#F1F5F9"
+            card.fill.fore_color.rgb = rgb(profile["light_tint"] if c_idx == 0 else col2_bg)
+            card.line.fill.background()
             disable_shadow(card)
 
             add_textbox(
@@ -1059,8 +1068,7 @@ def render_slide(prs: Presentation, spec: dict[str, Any], profile: dict[str, Any
                 kc.adjustments[0] = 0.025
                 kc.fill.solid()
                 kc.fill.fore_color.rgb = rgb(profile["light_tint"])
-                kc.line.color.rgb = rgb(profile["primary"])
-                kc.line.width = Pt(1.0)
+                kc.line.fill.background()
                 disable_shadow(kc)
                 add_textbox(
                     slide, kx + 0.12, 0.96, card_w - 0.24, 0.50, str(kpi.get("value", "")),
@@ -1086,6 +1094,7 @@ def render_slide(prs: Presentation, spec: dict[str, Any], profile: dict[str, Any
             row_sz = 11.5 if len(rows) <= 6 else 10.5
             for c_idx, h_txt in enumerate(headers):
                 cell = table.cell(0, c_idx)
+                clear_table_cell_borders(cell)
                 cell.fill.solid()
                 cell.fill.fore_color.rgb = rgb(profile["table_header_bg"])
                 cell.vertical_anchor = MSO_ANCHOR.MIDDLE
@@ -1096,9 +1105,10 @@ def render_slide(prs: Presentation, spec: dict[str, Any], profile: dict[str, Any
                 r.font.bold = True
                 r.font.color.rgb = rgb(profile["table_header_fg"])
             for r_idx, r_data in enumerate(rows):
-                bg_row = "#F9FAFB" if r_idx % 2 == 1 else "#FFFFFF"
+                bg_row = "#F1F5F9" if r_idx % 2 == 1 else "#FFFFFF"
                 for c_idx, val in enumerate(r_data):
                     cell = table.cell(r_idx + 1, c_idx)
+                    clear_table_cell_borders(cell)
                     cell.fill.solid()
                     cell.fill.fore_color.rgb = rgb(bg_row)
                     cell.vertical_anchor = MSO_ANCHOR.MIDDLE
@@ -1117,8 +1127,7 @@ def render_slide(prs: Presentation, spec: dict[str, Any], profile: dict[str, Any
         frame.adjustments[0] = 0.015
         frame.fill.solid()
         frame.fill.fore_color.rgb = rgb(profile["light_tint"])
-        frame.line.color.rgb = rgb(profile["primary"])
-        frame.line.width = Pt(1.25)
+        frame.line.fill.background()
         disable_shadow(frame)
 
         img_p = resolve_file(spec["image"]) if spec.get("image") else None
@@ -1186,8 +1195,7 @@ def render_slide(prs: Presentation, spec: dict[str, Any], profile: dict[str, Any
         box.adjustments[0] = 0.02
         box.fill.solid()
         box.fill.fore_color.rgb = rgb(profile["light_tint"])
-        box.line.color.rgb = rgb(profile["primary"])
-        box.line.width = Pt(1.25)
+        box.line.fill.background()
         disable_shadow(box)
 
         c = profile["contact"]

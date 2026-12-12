@@ -29,9 +29,9 @@ Ce dépôt est issu d'un audit complet des ressources graphiques des deux derni�
 
 ## 3. Règles graphiques impératives (NON NÉGOCIABLES)
 
-1. **Interdiction absolue des barres épaisses colorées en haut ou sur le côté** :
-   - **Jamais** de `border-top` épais coloré, `border-left` épais coloré, `top_band`, `left_stripe`, `w:left w:sz="24"` ou préfixe `▌` sur les cartes, callouts, bannières ou sections (Web, Instagram, Word et PowerPoint).
-   - Utiliser uniquement des bordures fines et uniformes sur les 4 côtés (`1px` en HTML/CSS, `sz="6"` en Word, `Pt(1)` en PowerPoint) ou de fins filets séparateurs de titres.
+1. **Interdiction absolue des barres épaisses colorées ET des bords `solid`** :
+   - **Jamais** de `border-top` épais coloré, `border-left` épais coloré, `top_band`, `left_stripe`, `w:left w:sz="24"` ou préfixe `▌` sur les cartes, callouts, bannières ou sections.
+   - **Jamais de bordures `solid` (`border: ... solid`, `<w:* w:val="single"/>`, contours/strokes de cartes/tableaux)** sur Web, Instagram, Word et PowerPoint (`v2.2+`). Utiliser uniquement des aplats de surfaces contrastés et des espacements nets sans bordure.
 2. **Rayons d'arrondi (`border-radius`) divisés par deux** :
    - Garder des arrondis sobres et tendus partout :
      - Web & Instagram : `7px`–`9px` max pour les cartes/encadrés, `4px`–`6px` pour les badges/boutons, `12px` max pour les pilules (`buvette`, `tag`). Jamais de `border-radius: 999px` ou `>= 14px` sur des cartes.

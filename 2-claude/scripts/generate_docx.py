@@ -110,13 +110,8 @@ def set_style_font(style, font_name: str, size_pt: float, bold: bool = False,
 
 
 def set_paragraph_bottom_border(paragraph, color_hex: str, size_eighths: int = 12) -> None:
-    pPr = paragraph._p.get_or_add_pPr()
-    pBdr = parse_xml(
-        f'<w:pBdr {nsdecls("w")}>'
-        f'  <w:bottom w:val="single" w:sz="{size_eighths}" w:space="4" w:color="{color_hex.lstrip("#")}"/>'
-        f'</w:pBdr>'
-    )
-    pPr.append(pBdr)
+    """Désactivé par la charte v2.2 (interdiction des bords solid) : conserve l'espacement sans bordure."""
+    paragraph.paragraph_format.space_after = Pt(6)
 
 
 def set_cell_shading(cell, fill_hex: str) -> None:
@@ -138,19 +133,8 @@ def set_cell_margins(cell, top=100, bottom=100, left=140, right=140) -> None:
 
 
 def set_table_borders(table, border_hex: str = "E5E7EB", outer: bool = False) -> None:
-    tblPr = table._tbl.tblPr
-    top_bottom = f'<w:top w:val="single" w:sz="4" w:space="0" w:color="{border_hex}"/>' if outer else '<w:top w:val="none"/>'
-    sides = f'<w:left w:val="single" w:sz="4" w:space="0" w:color="{border_hex}"/><w:right w:val="single" w:sz="4" w:space="0" w:color="{border_hex}"/>' if outer else '<w:left w:val="none"/><w:right w:val="none"/>'
-    borders = parse_xml(
-        f'<w:tblBorders {nsdecls("w")}>'
-        f'  {top_bottom}'
-        f'  <w:bottom w:val="single" w:sz="6" w:space="0" w:color="{border_hex}"/>'
-        f'  {sides}'
-        f'  <w:insideH w:val="single" w:sz="4" w:space="0" w:color="{border_hex}"/>'
-        f'  <w:insideV w:val="none"/>'
-        f'</w:tblBorders>'
-    )
-    tblPr.append(borders)
+    """Règle v2.2 : supprime toutes les bordures solid sur les tableaux Word."""
+    remove_table_borders(table)
 
 
 def remove_table_borders(table) -> None:
@@ -267,21 +251,15 @@ def build_header_footer(doc: Document, profile: dict[str, Any], fonts: dict[str,
     r_ent = p_meta.add_run(profile["name"])
     set_run_font(r_ent, body_font, size_pt=8.5, color_hex="#5E5E5E")
 
-    border_hex = profile["primary"]
-    htbl._tbl.tblPr.append(parse_xml(
-        f'<w:tblBorders {nsdecls("w")}>'
-        f'  <w:bottom w:val="single" w:sz="6" w:space="0" w:color="{border_hex.lstrip("#")}"/>'
-        f'</w:tblBorders>'
-    ))
+    set_cell_shading(c_left, profile["light_tint"])
+    set_cell_shading(c_right, profile["light_tint"])
+    set_cell_margins(c_left, top=110, bottom=110, left=160, right=100)
+    set_cell_margins(c_right, top=110, bottom=110, left=100, right=160)
+    remove_table_borders(htbl)
 
     footer = section.footer
     fp = footer.paragraphs[0]
-    fp.paragraph_format.space_before = Pt(4)
-    fp._p.get_or_add_pPr().append(parse_xml(
-        f'<w:pBdr {nsdecls("w")}>'
-        f'  <w:top w:val="single" w:sz="6" w:space="4" w:color="{border_hex.lstrip("#")}"/>'
-        f'</w:pBdr>'
-    ))
+    fp.paragraph_format.space_before = Pt(6)
     r_foot = fp.add_run(profile["footer_line"] + "    |    Page ")
     set_run_font(r_foot, body_font, size_pt=8.5, color_hex="#5E5E5E")
     add_field(fp, "PAGE", font_name=body_font, size_pt=8.5, color_hex="#5E5E5E")
@@ -297,14 +275,7 @@ def add_callout_box(doc: Document, title: str, text: str, profile: dict[str, Any
     cell.width = Cm(17.0)
     set_cell_shading(cell, profile["light_tint"])
     set_cell_margins(cell, top=140, bottom=140, left=200, right=180)
-    tbl._tbl.tblPr.append(parse_xml(
-        f'<w:tblBorders {nsdecls("w")}>'
-        f'  <w:top w:val="single" w:sz="6" w:space="0" w:color="D1D5DB"/>'
-        f'  <w:bottom w:val="single" w:sz="6" w:space="0" w:color="D1D5DB"/>'
-        f'  <w:left w:val="single" w:sz="6" w:space="0" w:color="D1D5DB"/>'
-        f'  <w:right w:val="single" w:sz="6" w:space="0" w:color="D1D5DB"/>'
-        f'</w:tblBorders>'
-    ))
+    remove_table_borders(tbl)
     p = cell.paragraphs[0]
     p.paragraph_format.space_after = Pt(2)
     r_t = p.add_run(title + "\n")
@@ -331,7 +302,7 @@ def add_branded_table(doc: Document, headers: list[str], rows: list[list[str]],
         set_run_font(r, fonts["body"], size_pt=10, bold=True, color_hex=profile["table_header_fg"])
 
     for r_idx, row_data in enumerate(rows):
-        bg = "F9FAFB" if r_idx % 2 == 1 else "FFFFFF"
+        bg = "F1F5F9" if r_idx % 2 == 1 else "FFFFFF"
         for c_idx, val in enumerate(row_data):
             cell = tbl.rows[r_idx + 1].cells[c_idx]
             set_cell_shading(cell, bg)

@@ -182,11 +182,12 @@ def draw_radial_glow(canvas: Image.Image, center: tuple[int, int], radius: int, 
 
 
 def draw_rounded_card(canvas: Image.Image, xy: tuple[int, int, int, int], radius: int = 9,
-                      fill: tuple[int, int, int, int] = (17, 24, 39, 195),
-                      border: tuple[int, int, int, int] | None = (255, 255, 255, 48)) -> None:
+                      fill: tuple[int, int, int, int] = (17, 24, 39, 205),
+                      border: tuple[int, int, int, int] | None = None) -> None:
+    """Dessine une carte par aplat de surface uniquement (zéro contour solid en v2.2)."""
     layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    d.rounded_rectangle(xy, radius=radius, fill=fill, outline=border, width=1)
+    d.rounded_rectangle(xy, radius=radius, fill=fill, outline=None)
     canvas.alpha_composite(layer)
 
 
@@ -464,7 +465,7 @@ def render_instagram_pillow(spec: dict[str, Any], profile: dict[str, Any], token
 
         ey = pad_top + 495
         er = 160
-        draw.ellipse([cx - er, ey - er, cx + er, ey + er], fill=(15, 20, 32, 210), outline=accent, width=4)
+        draw.ellipse([cx - er, ey - er, cx + er, ey + er], fill=(22, 28, 44, 225))
         emblem_rel = profile["logos"]["dark_primary"]
         if profile["id"].startswith("alliance-") and profile["logos"].get("secondary_badges"):
             emblem_rel = profile["logos"]["secondary_badges"][0]
@@ -708,10 +709,10 @@ html,body{{width:{width}px;height:{height}px;overflow:hidden;background:#000;col
 .disp{{font-family:'Bebas Neue';line-height:.88;letter-spacing:2px;text-transform:uppercase;}}
 .brush{{font-family:'Permanent Marker';line-height:1.08;text-transform:uppercase;}}
 .bonus{{font-family:'Contrail One';}}
-.card{{background:rgba(17,24,39,.75);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:22px 28px;display:flex;flex-direction:column;gap:6px;}}
-.vs{{font-family:'Bebas Neue';font-size:28px;padding:2px 12px;border-radius:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);}}
+.card{{background:rgba(17,24,39,.84);border:none;border-radius:9px;padding:22px 28px;display:flex;flex-direction:column;gap:6px;}}
+.vs{{font-family:'Bebas Neue';font-size:28px;padding:2px 12px;border-radius:4px;background:rgba(255,255,255,.16);border:none;}}
 .foot{{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}}
-.buv{{display:inline-flex;align-items:center;gap:12px;padding:10px 24px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(254,195,6,.45);font-weight:700;font-size:18px;letter-spacing:2px;color:#FDE68A;}}
+.buv{{display:inline-flex;align-items:center;gap:12px;padding:10px 24px;border-radius:12px;background:rgba(254,195,6,.16);border:none;font-weight:700;font-size:18px;letter-spacing:2px;color:#FDE68A;}}
 .buv img{{height:32px;width:32px;}}
 </style></head><body><div class="c"><div class="gtl"></div><div class="gbr"></div>{"".join(wm_tags)}<div class="layer">{content}</div></div></body></html>"""
 

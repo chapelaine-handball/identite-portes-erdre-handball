@@ -42,8 +42,9 @@
    - `Début de la phase retour`
 5. Ne jamais inventer un horaire, une salle, un adversaire, un score ou un contact manquant.
 
-### Règles de style v1.3 (strictes & obligatoires)
-- **Zéro barre épaisse colorée** en haut (`border-top`, `top_band`) ou sur le côté (`border-left`, `left_stripe`, `w:left sz="24"`) : utiliser uniquement des bordures fines et uniformes sur les 4 côtés (`1px` en HTML/CSS, `sz="6"` en Word, `Pt(1)` en PowerPoint).
+### Règles de style v2.2 (strictes & obligatoires)
+- **Interdiction absolue des bords `solid`** (`border: ... solid`, `<w:val="single">`, contours de cartes/KPIs/tableaux) : séparer les blocs exclusivement par des aplats de surfaces contrastés et de fins espaces.
+- **Zéro barre épaisse colorée** en haut (`border-top`, `top_band`) ou sur le côté (`border-left`, `left_stripe`, `w:left sz="24"`).
 - **Rayons d'arrondi (`border-radius`) divisés par deux** : `7px`–`9px` max pour les cartes, `4px`–`6px` pour les badges/boutons, `12px` max pour les pilules (`adjustments[0]` entre `0.015` et `0.03` sur PowerPoint).
 - **Polices strictement verrouillées (interdit d'en utiliser d'autres)** :
   - Office (Word / PowerPoint) : **`Aptos Display`** et **`Aptos`** uniquement.
