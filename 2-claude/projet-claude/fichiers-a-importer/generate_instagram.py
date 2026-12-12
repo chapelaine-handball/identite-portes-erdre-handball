@@ -133,42 +133,21 @@ def parse_score_color(score: str) -> str:
 # MOTEUR 1 : PILLOW PUR (100 % autonome, zéro navigateur requis)
 # ---------------------------------------------------------------------------
 
-def load_font(role: str, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    sys_bold = [
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-        "C:/Windows/Fonts/arialbd.ttf",
-        "C:/Windows/Fonts/segoeuib.ttf",
-        "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
-    ]
-    sys_reg = [
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-        "C:/Windows/Fonts/arial.ttf",
-        "C:/Windows/Fonts/segoeui.ttf",
-        "/System/Library/Fonts/Supplemental/Arial.ttf",
-    ]
+def load_font(role: str, size: int) -> ImageFont.FreeTypeFont:
     role_map = {
-        "display": ["assets/fonts/BebasNeue-Regular.ttf"] + sys_bold,
-        "brush": ["assets/fonts/PermanentMarker-Regular.ttf"] + sys_bold,
-        "bonus": ["assets/fonts/ContrailOne-Regular.ttf"] + sys_bold,
-        "body": ["assets/fonts/Barlow-Regular.ttf"] + sys_reg,
-        "body_bold": ["assets/fonts/Barlow-Bold.ttf"] + sys_bold,
+        "display": "assets/fonts/BebasNeue-Regular.ttf",
+        "brush": "assets/fonts/PermanentMarker-Regular.ttf",
+        "bonus": "assets/fonts/ContrailOne-Regular.ttf",
+        "body": "assets/fonts/Barlow-Regular.ttf",
+        "body_bold": "assets/fonts/Barlow-Bold.ttf",
     }
-    for rel in role_map.get(role, role_map["body"]):
-        if rel.startswith("/") or (len(rel) > 2 and rel[1] == ":"):
-            p = Path(rel) if Path(rel).exists() else None
-        else:
-            p = resolve_file(rel)
-        if p and p.exists():
-            try:
-                return ImageFont.truetype(str(p), size=size)
-            except Exception:
-                continue
-    try:
-        return ImageFont.load_default(size=size)
-    except TypeError:
-        return ImageFont.load_default()
+    rel = role_map.get(role, role_map["body"])
+    p = resolve_file(rel)
+    if p is None or not p.exists():
+        raise FileNotFoundError(
+            f"Police officielle manquante ({rel}). Aucune police de substitution hors charte autorisée."
+        )
+    return ImageFont.truetype(str(p), size=size)
 
 
 def paste_fit(canvas: Image.Image, img_path: Path, box: tuple[int, int], max_w: int, max_h: int,
@@ -202,17 +181,12 @@ def draw_radial_glow(canvas: Image.Image, center: tuple[int, int], radius: int, 
     canvas.alpha_composite(layer)
 
 
-def draw_rounded_card(canvas: Image.Image, xy: tuple[int, int, int, int], radius: int = 18,
+def draw_rounded_card(canvas: Image.Image, xy: tuple[int, int, int, int], radius: int = 9,
                       fill: tuple[int, int, int, int] = (17, 24, 39, 195),
-                      border: tuple[int, int, int, int] | None = (255, 255, 255, 36),
-                      left_stripe_hex: str | None = None) -> None:
+                      border: tuple[int, int, int, int] | None = (255, 255, 255, 48)) -> None:
     layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     d.rounded_rectangle(xy, radius=radius, fill=fill, outline=border, width=1)
-    if left_stripe_hex:
-        x0, y0, x1, y1 = xy
-        sr, sg, sb, _ = hex_rgba(left_stripe_hex)
-        d.rounded_rectangle([x0, y0, x0 + 10, y1], radius=4, fill=(sr, sg, sb, 255))
     canvas.alpha_composite(layer)
 
 
@@ -284,7 +258,7 @@ def render_pillow_buvette(canvas: Image.Image, draw: ImageDraw.ImageDraw, cx: in
     tw = text_width(draw, txt, f_txt)
     pill_w = tw + 90
     x0, x1 = cx - pill_w // 2, cx + pill_w // 2
-    draw_rounded_card(canvas, (x0, y, x1, y + 52), radius=26,
+    draw_rounded_card(canvas, (x0, y, x1, y + 52), radius=13,
                       fill=(255, 255, 255, 18), border=(254, 195, 6, 125))
     icon_p = resolve_file("assets/icons/icon-buvette.png")
     if icon_p:
@@ -340,7 +314,7 @@ def render_instagram_pillow(spec: dict[str, Any], profile: dict[str, Any], token
         card_y = y_v + (100 if is_story else 80)
         card_h = 185 if len(matches) <= 1 else 150
         for m in matches[:3]:
-            draw_rounded_card(canvas, (pad_x, card_y, width - pad_x, card_y + card_h), radius=18, left_stripe_hex=vcolor)
+            draw_rounded_card(canvas, (pad_x, card_y, width - pad_x, card_y + card_h), radius=9, border=(255, 255, 255, 56))
             draw = ImageDraw.Draw(canvas)
             draw.text((pad_x + 32, card_y + 20), str(m.get("time", "")).upper(), font=load_font("display", 58), fill="#FFFFFF")
             draw.text((pad_x + 32, card_y + 84), str(m.get("team", "")).upper(), font=load_font("body_bold", 22), fill=accent)
@@ -369,7 +343,7 @@ def render_instagram_pillow(spec: dict[str, Any], profile: dict[str, Any], token
             vc = grp.get("color", vinfo["color"])
             ms = grp.get("matches", [])
             gh = 85 + len(ms) * 38
-            draw_rounded_card(canvas, (pad_x, gy, width - pad_x, gy + gh), radius=16, left_stripe_hex=vc)
+            draw_rounded_card(canvas, (pad_x, gy, width - pad_x, gy + gh), radius=8, border=(255, 255, 255, 56))
             ip = resolve_file(vinfo["icon"].replace(".svg", ".png"))
             if ip:
                 paste_fit(canvas, ip, (pad_x + 22, gy + 18), 34, 34)
@@ -403,7 +377,7 @@ def render_instagram_pillow(spec: dict[str, Any], profile: dict[str, Any], token
         fy0 = pad_top + 350
         fy1 = height - pad_bottom - 110
         fx0, fx1 = cx - 290, cx + 290
-        draw_rounded_card(canvas, (fx0, fy0, fx1, fy1), radius=18, fill=(24, 30, 48, 220), border=(255, 255, 255, 240))
+        draw_rounded_card(canvas, (fx0, fy0, fx1, fy1), radius=9, fill=(24, 30, 48, 220), border=(255, 255, 255, 240))
         draw = ImageDraw.Draw(canvas)
         f_rom = load_font("display", 320)
         bb = draw.textbbox((0, 0), roman, font=f_rom, stroke_width=4)
@@ -437,14 +411,14 @@ def render_instagram_pillow(spec: dict[str, Any], profile: dict[str, Any], token
         for r in rows:
             bg_r = (124, 58, 237, 65) if r.get("gesvres") else (255, 255, 255, 10)
             bd_r = (167, 139, 250, 95) if r.get("gesvres") else (255, 255, 255, 22)
-            draw_rounded_card(canvas, (pad_x, gy, width - pad_x, gy + row_h), radius=10, fill=bg_r, border=bd_r)
+            draw_rounded_card(canvas, (pad_x, gy, width - pad_x, gy + row_h), radius=5, fill=bg_r, border=bd_r)
             draw = ImageDraw.Draw(canvas)
             draw.text((pad_x + 10, gy + 16), str(r.get("team", "")), font=load_font("display", 32), fill="#FFFFFF")
             draw.text((pad_x + 10, gy + 54), str(r.get("division", "")).upper()[:18], font=load_font("body_bold", 12), fill="#D1D5DB")
 
             for c_idx, c in enumerate(r.get("cells", [])[:len(weekends)]):
                 cx0 = pad_x + col0_w + c_idx * (col_w + 8)
-                draw_rounded_card(canvas, (cx0, gy + 6, cx0 + col_w, gy + row_h - 6), radius=8,
+                draw_rounded_card(canvas, (cx0, gy + 6, cx0 + col_w, gy + row_h - 6), radius=4,
                                   fill=(17, 24, 39, 215), border=(255, 255, 255, 28))
                 draw = ImageDraw.Draw(canvas)
                 mcx = cx0 + col_w // 2
@@ -502,7 +476,7 @@ def render_instagram_pillow(spec: dict[str, Any], profile: dict[str, Any], token
         for pill in spec.get("highlights", ["Baby-Hand & École de Hand", "Jeunes Féminines & Masculins", "Seniors Compétition & Loisirs"])[:3]:
             f_p = load_font("body_bold", 20)
             pw = text_width(draw, pill, f_p) + 46
-            draw_rounded_card(canvas, (cx - pw // 2, py, cx + pw // 2, py + 44), radius=22,
+            draw_rounded_card(canvas, (cx - pw // 2, py, cx + pw // 2, py + 44), radius=11,
                               fill=(17, 24, 39, 220), border=hex_rgba(accent))
             draw = ImageDraw.Draw(canvas)
             draw_text_centered(draw, cx, py + 9, pill, f_p, "#FFFFFF")
@@ -510,7 +484,7 @@ def render_instagram_pillow(spec: dict[str, Any], profile: dict[str, Any], token
 
         c = profile["contact"]
         by = height - pad_bottom - 125
-        draw_rounded_card(canvas, (pad_x, by, width - pad_x, height - pad_bottom), radius=16, fill=(255, 255, 255, 16))
+        draw_rounded_card(canvas, (pad_x, by, width - pad_x, height - pad_bottom), radius=8, fill=(255, 255, 255, 16))
         draw = ImageDraw.Draw(canvas)
         draw_text_centered(draw, cx, by + 14, spec.get("contact_title", "Inscriptions et renseignements :"), load_font("body", 19), "#D1D5DB")
         draw_text_centered(draw, cx, by + 44, c["email"], load_font("body_bold", 24), accent)
@@ -524,9 +498,9 @@ def render_instagram_pillow(spec: dict[str, Any], profile: dict[str, Any], token
         top_box = pad_top + 145
         bot_box = height - pad_bottom
         mid_x = cx - 10
-        draw_rounded_card(canvas, (pad_x, top_box, mid_x - 12, bot_box), radius=20,
+        draw_rounded_card(canvas, (pad_x, top_box, mid_x - 12, bot_box), radius=10,
                           fill=(25, 32, 48, 220), border=(255, 255, 255, 45))
-        draw_rounded_card(canvas, (mid_x + 12, top_box, width - pad_x, bot_box), radius=20,
+        draw_rounded_card(canvas, (mid_x + 12, top_box, width - pad_x, bot_box), radius=10,
                           fill=(11, 79, 58, 130), border=(255, 255, 255, 35))
 
         # Vertical rotated full name on left edge
@@ -590,7 +564,7 @@ def render_instagram_pillow(spec: dict[str, Any], profile: dict[str, Any], token
                            load_font("brush", 46), accent)
 
         dy = yt + 195
-        draw_rounded_card(canvas, (cx - 210, dy, cx + 210, dy + 92), radius=16, fill=(17, 24, 39, 220), border=hex_rgba(accent))
+        draw_rounded_card(canvas, (cx - 210, dy, cx + 210, dy + 92), radius=8, fill=(17, 24, 39, 220), border=hex_rgba(accent))
         draw = ImageDraw.Draw(canvas)
         draw.text((cx - 175, dy + 12), str(spec.get("day_number", "19")), font=load_font("display", 68), fill=accent)
         draw.text((cx - 90, dy + 18), spec.get("day_month", "SAMEDI DÉC.").upper(), font=load_font("body_bold", 22), fill="#FFFFFF")
@@ -598,7 +572,7 @@ def render_instagram_pillow(spec: dict[str, Any], profile: dict[str, Any], token
 
         ly = dy + 120
         items = spec.get("highlights", ["Matchs & Animations", "Restauration sur place"])
-        draw_rounded_card(canvas, (cx - 240, ly, cx + 240, ly + 28 + len(items) * 38), radius=16, fill=(0, 0, 0, 175))
+        draw_rounded_card(canvas, (cx - 240, ly, cx + 240, ly + 28 + len(items) * 38), radius=8, fill=(0, 0, 0, 175))
         draw = ImageDraw.Draw(canvas)
         iy = ly + 16
         for it in items:
@@ -697,7 +671,7 @@ def build_html_for_browser(spec: dict[str, Any], profile: dict[str, Any], tokens
         away = bool(spec.get("away", False))
         vcolor = tokens["semantic_colors"]["away"] if away else accent
         matches = spec.get("matches", []) or ([{"time": spec.get("time", "20h30"), "team": spec.get("team", "SM1"), "opponent": spec["opponent"]}] if spec.get("opponent") else [])
-        cards = "".join(f'''<div class="card" style="border-left:8px solid {vcolor};">
+        cards = "".join(f'''<div class="card">
           <div class="disp" style="font-size:56px;">{esc(m.get("time",""))}</div>
           <div style="font-weight:700;font-size:22px;color:{accent};text-transform:uppercase;">{esc(m.get("team",""))}</div>
           <div style="display:flex;align-items:center;gap:14px;"><span class="vs">VS</span><span style="font-weight:700;font-size:28px;">{esc(m.get("opponent",""))}</span></div>
@@ -718,7 +692,7 @@ def build_html_for_browser(spec: dict[str, Any], profile: dict[str, Any], tokens
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"/><style>
 {fonts_css}
 *{{box-sizing:border-box;margin:0;padding:0;}}
-html,body{{width:{width}px;height:{height}px;overflow:hidden;background:#000;color:#fff;font-family:'Barlow',sans-serif;}}
+html,body{{width:{width}px;height:{height}px;overflow:hidden;background:#000;color:#fff;font-family:'Barlow';}}
 .c{{position:relative;width:{width}px;height:{height}px;display:flex;flex-direction:column;justify-content:space-between;padding:{pad_top}px {pad_x}px {pad_bottom}px {pad_x}px;overflow:hidden;}}
 .gtl{{position:absolute;top:-180px;left:-180px;width:780px;height:780px;background:radial-gradient(circle,{glow_tl} 0%,rgba(0,0,0,0) 68%);}}
 .gbr{{position:absolute;bottom:-180px;right:-180px;width:820px;height:820px;background:radial-gradient(circle,{glow_br} 0%,rgba(0,0,0,0) 68%);}}
@@ -731,13 +705,13 @@ html,body{{width:{width}px;height:{height}px;overflow:hidden;background:#000;col
 .b-row{{display:flex;align-items:center;gap:10px;}}
 .b-mini{{height:40px;width:auto;}}
 .x-mini{{height:18px;width:18px;}}
-.disp{{font-family:'Bebas Neue',sans-serif;line-height:.88;letter-spacing:2px;text-transform:uppercase;}}
-.brush{{font-family:'Permanent Marker',cursive;line-height:1.08;text-transform:uppercase;}}
-.bonus{{font-family:'Contrail One',sans-serif;}}
-.card{{background:rgba(17,24,39,.75);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px 28px;display:flex;flex-direction:column;gap:6px;}}
-.vs{{font-family:'Bebas Neue',sans-serif;font-size:28px;padding:2px 12px;border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);}}
+.disp{{font-family:'Bebas Neue';line-height:.88;letter-spacing:2px;text-transform:uppercase;}}
+.brush{{font-family:'Permanent Marker';line-height:1.08;text-transform:uppercase;}}
+.bonus{{font-family:'Contrail One';}}
+.card{{background:rgba(17,24,39,.75);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:22px 28px;display:flex;flex-direction:column;gap:6px;}}
+.vs{{font-family:'Bebas Neue';font-size:28px;padding:2px 12px;border-radius:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);}}
 .foot{{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}}
-.buv{{display:inline-flex;align-items:center;gap:12px;padding:10px 24px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(254,195,6,.45);font-weight:700;font-size:18px;letter-spacing:2px;color:#FDE68A;}}
+.buv{{display:inline-flex;align-items:center;gap:12px;padding:10px 24px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(254,195,6,.45);font-weight:700;font-size:18px;letter-spacing:2px;color:#FDE68A;}}
 .buv img{{height:32px;width:32px;}}
 </style></head><body><div class="c"><div class="gtl"></div><div class="gbr"></div>{"".join(wm_tags)}<div class="layer">{content}</div></div></body></html>"""
 

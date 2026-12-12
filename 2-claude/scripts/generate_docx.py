@@ -270,7 +270,7 @@ def build_header_footer(doc: Document, profile: dict[str, Any], fonts: dict[str,
     border_hex = profile["primary"]
     htbl._tbl.tblPr.append(parse_xml(
         f'<w:tblBorders {nsdecls("w")}>'
-        f'  <w:bottom w:val="single" w:sz="16" w:space="0" w:color="{border_hex.lstrip("#")}"/>'
+        f'  <w:bottom w:val="single" w:sz="6" w:space="0" w:color="{border_hex.lstrip("#")}"/>'
         f'</w:tblBorders>'
     ))
 
@@ -297,11 +297,12 @@ def add_callout_box(doc: Document, title: str, text: str, profile: dict[str, Any
     cell.width = Cm(17.0)
     set_cell_shading(cell, profile["light_tint"])
     set_cell_margins(cell, top=140, bottom=140, left=200, right=180)
-    accent = profile["primary"].lstrip("#")
     tbl._tbl.tblPr.append(parse_xml(
         f'<w:tblBorders {nsdecls("w")}>'
-        f'  <w:top w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/>'
-        f'  <w:left w:val="single" w:sz="24" w:space="0" w:color="{accent}"/>'
+        f'  <w:top w:val="single" w:sz="6" w:space="0" w:color="D1D5DB"/>'
+        f'  <w:bottom w:val="single" w:sz="6" w:space="0" w:color="D1D5DB"/>'
+        f'  <w:left w:val="single" w:sz="6" w:space="0" w:color="D1D5DB"/>'
+        f'  <w:right w:val="single" w:sz="6" w:space="0" w:color="D1D5DB"/>'
         f'</w:tblBorders>'
     ))
     p = cell.paragraphs[0]
@@ -385,7 +386,6 @@ def render_docx(spec: dict[str, Any], output_path: Path) -> Path:
             set_paragraph_bottom_border(p, profile["primary"], size_eighths=6)
         elif btype == "heading2":
             p = doc.add_paragraph(style="Heading 2")
-            set_run_font(p.add_run("▌ "), fonts["display"], size_pt=12.5, bold=True, color_hex=profile["primary"])
             set_run_font(p.add_run(block["text"]), fonts["display"], size_pt=13, bold=True, color_hex="#111827")
         elif btype == "heading3":
             p = doc.add_paragraph(style="Heading 3")

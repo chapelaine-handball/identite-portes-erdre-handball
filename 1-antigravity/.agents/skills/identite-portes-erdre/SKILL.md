@@ -42,3 +42,4 @@ Consulter `references/canva-resources.md` :
 - Instagram : fond `#000000`, safe-zones Story `>= 195px` haut et `>= 225px` bas, scores Vert `#36A611` / Rouge `#EF4444` / Blanc `#FFFFFF`.
 - Formulations obligatoires : `Match à l'extérieur`, `Bar et restauration sur place`, `Début de la phase retour`.
 - Ne jamais inventer de donnees sportives ou administratives manquantes : demander a l'utilisateur si un horaire, une salle ou un score manque.
+- **Style strict v1.3** : zéro barre épaisse colorée en haut ou sur le côté (`border-top`/`border-left`), arrondis divisés par deux (`border-radius` `4px`–`9px`, max `12px`), et polices exclusives interdites à tout fallback (`Aptos Display` + `Aptos` en Office ; `Bebas Neue`, `Permanent Marker`, `Barlow`, `Contrail One` en Instagram/Web).

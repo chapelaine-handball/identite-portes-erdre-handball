@@ -274,7 +274,7 @@ def add_slide_header(slide, title: str, kicker: str | None, profile: dict[str, A
         top_t = 1.12
     add_textbox(slide, 0.55, top_t, 12.2, 0.62, title,
                 font_name=fonts["display"], size_pt=28, bold=True, color_hex="#111827")
-    bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.55), Inches(top_t + 0.64), Inches(1.4), Inches(0.06))
+    bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.55), Inches(top_t + 0.64), Inches(1.4), Inches(0.02))
     bar.line.fill.background()
     bar.fill.solid()
     bar.fill.fore_color.rgb = rgb(profile["primary"])
@@ -325,7 +325,7 @@ def render_slide(prs: Presentation, spec: dict[str, Any], profile: dict[str, Any
         add_textbox(slide, 0.85, 2.8, 11.6, 1.8, spec.get("title", "Présentation"),
                     font_name=fonts["display"], size_pt=42, bold=True, color_hex=title_color)
 
-        bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.85), Inches(4.75), Inches(2.6), Inches(0.08))
+        bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.85), Inches(4.75), Inches(2.6), Inches(0.02))
         bar.line.fill.background()
         bar.fill.solid()
         bar.fill.fore_color.rgb = rgb(profile["primary"])
@@ -349,7 +349,7 @@ def render_slide(prs: Presentation, spec: dict[str, Any], profile: dict[str, Any
                     font_name=fonts["display"], size_pt=74, bold=True, color_hex=profile["primary"])
         add_textbox(slide, 0.85, 3.45, 11.5, 1.2, spec.get("title", "Section"),
                     font_name=fonts["display"], size_pt=36, bold=True, color_hex="#111827")
-        bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.85), Inches(4.65), Inches(3.2), Inches(0.07))
+        bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.85), Inches(4.65), Inches(3.2), Inches(0.02))
         bar.line.fill.background()
         bar.fill.solid()
         bar.fill.fore_color.rgb = rgb(profile["primary"])
@@ -382,18 +382,13 @@ def render_slide(prs: Presentation, spec: dict[str, Any], profile: dict[str, Any
         for c_idx, col in enumerate(cols):
             x = [0.60, 6.80][c_idx]
             card = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(2.25), Inches(5.9), Inches(4.4))
-            card.adjustments[0] = 0.03
+            card.adjustments[0] = 0.015
             card.fill.solid()
             card.fill.fore_color.rgb = rgb(profile["light_tint"] if c_idx == 0 else "#F8FAFC")
             card.line.color.rgb = rgb("#E5E7EB")
             card.line.width = Pt(1)
 
-            top_band = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(2.25), Inches(5.9), Inches(0.10))
-            top_band.line.fill.background()
-            top_band.fill.solid()
-            top_band.fill.fore_color.rgb = rgb(profile["primary"] if c_idx == 0 else profile["secondary"])
-
-            add_textbox(slide, x + 0.25, 2.48, 5.4, 0.5, col.get("title", ""),
+            add_textbox(slide, x + 0.25, 2.40, 5.4, 0.5, col.get("title", ""),
                         font_name=fonts["display"], size_pt=20, bold=True, color_hex="#111827")
 
             tb = add_textbox(slide, x + 0.25, 3.05, 5.4, 3.4)
@@ -422,7 +417,7 @@ def render_slide(prs: Presentation, spec: dict[str, Any], profile: dict[str, Any
             for k_idx, kpi in enumerate(kpis):
                 kx = 0.55 + k_idx * (card_w + gap)
                 kc = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(kx), Inches(2.15), Inches(card_w), Inches(1.25))
-                kc.adjustments[0] = 0.06
+                kc.adjustments[0] = 0.03
                 kc.fill.solid()
                 kc.fill.fore_color.rgb = rgb(profile["light_tint"])
                 kc.line.color.rgb = rgb(profile["primary"])
@@ -470,7 +465,7 @@ def render_slide(prs: Presentation, spec: dict[str, Any], profile: dict[str, Any
     elif ltype == "media_split":
         add_slide_header(slide, spec.get("title", ""), spec.get("kicker"), profile, fonts)
         frame = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.60), Inches(2.25), Inches(5.3), Inches(4.4))
-        frame.adjustments[0] = 0.03
+        frame.adjustments[0] = 0.015
         frame.fill.solid()
         frame.fill.fore_color.rgb = rgb(profile["light_tint"])
         frame.line.color.rgb = rgb(profile["primary"])
@@ -510,7 +505,7 @@ def render_slide(prs: Presentation, spec: dict[str, Any], profile: dict[str, Any
                     font_name=fonts["display"], size_pt=38, bold=True, color_hex="#111827")
 
         box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.85), Inches(4.10), Inches(11.6), Inches(2.2))
-        box.adjustments[0] = 0.04
+        box.adjustments[0] = 0.02
         box.fill.solid()
         box.fill.fore_color.rgb = rgb(profile["light_tint"])
         box.line.color.rgb = rgb(profile["primary"])

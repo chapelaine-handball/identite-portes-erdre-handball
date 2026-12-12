@@ -48,3 +48,4 @@ Suivre `references/claude-artifact-html.md` pour livrer un Artifact HTML `1080x1
 - **Exceptions couleurs** uniquement sur `monthly-cover` / `monthly-grid` et `event` (Coupe, Octobre Rose, Noel, Tour'Noir).
 - **Formulations officielles** : `Match à l'extérieur`, `Bar et restauration sur place`, `Début de la phase retour`.
 - Ne jamais inventer d'information manquante (date, heure, salle, score, adversaire) : poser la question si besoin.
+- **Style strict v1.3** : zéro barre épaisse colorée en haut ou sur le côté (`border-top`/`border-left`), arrondis divisés par deux (`border-radius` `4px`–`9px`, max `12px`), et polices exclusives interdites à tout fallback (`Aptos Display` + `Aptos` en Office ; `Bebas Neue`, `Permanent Marker`, `Barlow`, `Contrail One` en Instagram/Web).
