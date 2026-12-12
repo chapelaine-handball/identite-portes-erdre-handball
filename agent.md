@@ -18,7 +18,7 @@ Ce dépôt est issu d'un audit complet des ressources graphiques des deux derni�
 
 | Profil | Entité | Couleurs principales | Teinte claire (Office) | Salles & usages |
 |---|---|---|---|---|
-| `chapelaine` | **La Chapelaine Handball** (solo) | `#36A611` (Vert) + `#A4D233` (Citron) + `#0B4F3A` | `#F1F9EE` | La Coutancière, Mazaire · `6244021@ffhandball.net` · `www.chapelaine-handball.fr` · `@chap_handball` |
+| `chapelaine` | **La Chapelaine Handball** (solo) | `#36A611` (Vert) + `#A4D233` (Citron) + `#0B4F3A` | `#F1F9EE` | La Coutancière, Mazaire · `chapelaine@handball-44.fr` · `www.chapelaine-handball.fr` · `@chap_handball` |
 | `porterie` | **Porterie Handball / PHB** (solo) | `#F69200` (Orange) + `#FEC306` (Or) + `#DF5327` | `#FFF8EB` | Jean Jahan, Port Boyer · `porteriehandball44@gmail.com` · `www.phb-nantes.fr` · `06 79 63 35 36` · `@porterie_handball` |
 | `alliance` | **Alliance Portes de l'Erdre** (globale) | Duo `#36A611` + `#F69200` (extérieur `#418AB3`) | `#F8FAFC` | Programme du week-end multi-salles, résultats du mois, communication commune |
 | `alliance-chapelaine` | **Alliance → La Chapelaine** | `#36A611` dominant | `#F1F9EE` | Logo Alliance + rappel Chapelaine · Matchs Alliance à La Coutancière / Mazaire |
@@ -56,7 +56,7 @@ Ce dépôt est issu d'un audit complet des ressources graphiques des deux derni�
 ## 4. Architecture du dépôt (3 packs autonomes + portail public)
 
 Chaque pack est **100 % indépendant** (duplication intégrale sans liens relatifs `../` inter-dossiers) :
-- `1-antigravity/` : Google Antigravity (`GEMINI.md`, `.agents/skills/identite-portes-erdre/SKILL.md`, `references/`, `assets/`, `scripts/`, `templates/`, `examples/`).
+- Racine (`GEMINI.md`, `.agents/skills/identite-portes-erdre/SKILL.md`) + `1-antigravity/` (`assets/`, `scripts/`, `templates/`, `examples/`) : Google Antigravity (cloner et ouvrir directement la racine du repo).
 - `2-claude/` : Claude (`identite-portes-erdre-claude-skill.zip` sans `.ttf` ni `.svg` grâce à `fonts_bundle.py`, `.claude/skills/`, `CLAUDE.md`, `projet-claude/`, copies locales complètes).
 - `3-gemini-chat/` : Gemini Chat Web (`identite-portes-erdre-gemini-skill.zip` contenant uniquement `.md`/`.txt`/`.html` + URLs HTTPS `https://padewitte.github.io/identite-portes-erdre-handball/...` avec `crossorigin="anonymous"` sur `<img>`, copies locales complètes).
 - `docs/` : site GitHub Pages (`index.html` style Alliance + section Mises à jour, `.nojekyll`, `assets/` PNG + `brand-tokens.json`, `templates/`, `downloads/`).
@@ -75,7 +75,7 @@ Toute modification apportée aux règles graphiques, aux scripts, aux assets ou 
    - `2-claude/scripts/`, `2-claude/.claude/skills/identite-portes-erdre/scripts/`, `2-claude/projet-claude/fichiers-a-importer/`
    - `3-gemini-chat/scripts/`
 2. **Mettre à jour toute la documentation & les skills liés** :
-   - `1-antigravity/.agents/skills/identite-portes-erdre/` (`SKILL.md`, `references/charte-graphique.md`) et `GEMINI.md`
+   - `.agents/skills/identite-portes-erdre/` (`SKILL.md`, `references/charte-graphique.md`) et `GEMINI.md` à la racine
    - `2-claude/.claude/skills/identite-portes-erdre/` (`SKILL.md`, `references/*`), `CLAUDE.md`, `projet-claude/`
    - `3-gemini-chat/identite-portes-erdre/` (`SKILL.md`, `references/charte-graphique.md`, `references/gabarit-instagram-canvas.html`, `references/assets-urls.md`, `references/brand-tokens.txt`)
 3. **Régénérer tous les modèles et exemples dérivés** :

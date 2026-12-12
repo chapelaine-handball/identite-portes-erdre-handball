@@ -4,7 +4,7 @@
 
 | Profil | Entite | Couleur primaire | Secondaire | Fond clair (Word/PPTX) | Filigrane | Salles & Contacts |
 |---|---|---|---|---|---|---|
-| `chapelaine` | **La Chapelaine Handball** | `#36A611` | `#A4D233` | `#F1F9EE` | Lapin | La Coutanciere, Mazaire · `6244021@ffhandball.net` · `www.chapelaine-handball.fr` · `@chap_handball` |
+| `chapelaine` | **La Chapelaine Handball** | `#36A611` | `#A4D233` | `#F1F9EE` | Lapin | La Coutanciere, Mazaire · `chapelaine@handball-44.fr` · `www.chapelaine-handball.fr` · `@chap_handball` |
 | `porterie` | **Porterie Handball (PHB)** | `#F69200` | `#FEC306` | `#FFF8EB` | Phenix | Jean Jahan, Port Boyer · `porteriehandball44@gmail.com` · `www.phb-nantes.fr` · `06 79 63 35 36` · `@porterie_handball` |
 | `alliance` | **Alliance Portes de l'Erdre** | `#36A611` + `#F69200` | `#FEC306` | `#F8FAFC` | Phenix (G) + Lapin (D) | Multi-salles / Programme WE / Resultats du mois |
 | `alliance-chapelaine` | **Alliance -> La Chapelaine** | `#36A611` | `#A4D233` | `#F1F9EE` | Lapin | Match Alliance a La Coutanciere / Mazaire |

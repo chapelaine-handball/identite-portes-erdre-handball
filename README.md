@@ -1,6 +1,8 @@
 # Identité Graphique — La Chapelaine · Porterie (PHB) · Alliance Portes de l'Erdre
 
-Ce dépôt regroupe **3 packs totalement séparés et 100 % autonomes** (avec duplication complète des logos, polices, scripts Python et modèles Word/PowerPoint) pour que chaque collègue puisse copier ou importer **uniquement le dossier correspondant à son IA**.
+Pour **Google Antigravity**, il suffit de cloner ce dépôt (`git clone https://github.com/padewitte/identite-portes-erdre-handball.git`) et d'ouvrir directement sa racine (`GEMINI.md` et `.agents/skills/` y sont détectés automatiquement).
+
+Pour **Claude** et **Gemini Chat**, des packs et archives `.zip` autonomes prêts à importer sont fournis dans `2-claude/` et `3-gemini-chat/`.
 
 ---
 
@@ -8,7 +10,7 @@ Ce dépôt regroupe **3 packs totalement séparés et 100 % autonomes** (avec du
 
 | Dossier | Pour quelle IA ? | Fichier principal à ouvrir / importer |
 |---|---|---|
-| **`1-antigravity/`** | **Google Antigravity** (IDE / Workspace + Canva MCP) | Ouvrir le dossier dans Antigravity (`GEMINI.md` + `.agents/skills/identite-portes-erdre/SKILL.md`) — voir [`1-antigravity/LISEZMOI_ANTIGRAVITY.md`](1-antigravity/LISEZMOI_ANTIGRAVITY.md) |
+| **Racine du dépôt (`/` + `1-antigravity/`)** | **Google Antigravity** (Workspace + Canva MCP) | Cloner le repo Git et ouvrir la racine dans Antigravity (`GEMINI.md` + `.agents/skills/identite-portes-erdre/SKILL.md`) — voir [`1-antigravity/LISEZMOI_ANTIGRAVITY.md`](1-antigravity/LISEZMOI_ANTIGRAVITY.md) |
 | **`2-claude/`** | **Claude** (Claude.ai Skills, Projets Claude, Claude Code) | Importer **`identite-portes-erdre-claude-skill.zip`** dans *Paramètres → Skills* (ou `projet-claude/`) — voir [`2-claude/LISEZMOI_CLAUDE.md`](2-claude/LISEZMOI_CLAUDE.md) |
 | **`3-gemini-chat/`** | **Gemini Chat** (Google Gemini Web : **Skills** `/identite-portes-erdre` + **Canvas**) | Importer **`identite-portes-erdre-gemini-skill.zip`** (ou `identite-portes-erdre/SKILL.md`) sur `gemini.google.com` → *Skills* — voir [`3-gemini-chat/LISEZMOI_GEMINI_CHAT.md`](3-gemini-chat/LISEZMOI_GEMINI_CHAT.md) |
 

@@ -9,7 +9,7 @@ Ce skill permet à **Gemini** (`gemini.google.com`, via `/identite-portes-erdre`
 
 ## 1. Identifier UN seul profil officiel parmi les 6
 Consulter `references/charte-graphique.md`, `references/brand-tokens.txt` et `references/assets-urls.md` :
-1. **`chapelaine`** — La Chapelaine Handball (solo) : Vert `#36A611` + Citron `#A4D233`, fond clair `#F1F9EE`. Salles : La Coutancière, Mazaire. Contacts : `6244021@ffhandball.net` · `www.chapelaine-handball.fr` · `@chap_handball`.
+1. **`chapelaine`** — La Chapelaine Handball (solo) : Vert `#36A611` + Citron `#A4D233`, fond clair `#F1F9EE`. Salles : La Coutancière, Mazaire. Contacts : `chapelaine@handball-44.fr` · `www.chapelaine-handball.fr` · `@chap_handball`.
 2. **`porterie`** — Porterie Handball / PHB (solo) : Orange `#F69200` + Or `#FEC306`, fond clair `#FFF8EB`. Salles : Jean Jahan, Port Boyer. Contacts : `porteriehandball44@gmail.com` · `www.phb-nantes.fr` · `06 79 63 35 36` · `@porterie_handball`.
 3. **`alliance`** — Alliance Portes de l'Erdre (globale) : Duo Vert `#36A611` + Orange `#F69200`, fond clair `#F8FAFC`. Usage : programme du week-end multi-salles, résultats du mois.
 4. **`alliance-chapelaine`** — Sous-déclinaison Alliance → La Chapelaine : Logo Alliance + rappel Chapelaine, Vert `#36A611` dominant (`#F1F9EE`). Matchs Alliance à La Coutancière / Mazaire.
