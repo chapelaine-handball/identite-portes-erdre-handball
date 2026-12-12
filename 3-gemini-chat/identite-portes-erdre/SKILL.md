@@ -11,10 +11,10 @@ Ce skill permet à **Gemini** (`gemini.google.com`, via `/identite-portes-erdre`
 Consulter `references/charte-graphique.md`, `references/brand-tokens.txt` et `references/assets-urls.md` :
 1. **`chapelaine`** — La Chapelaine Handball (solo) : Vert `#36A611` + Citron `#A4D233`, fond clair `#F1F9EE`. Salles : La Coutancière, Mazaire. Contacts : `chapelaine@handball-44.fr` · `www.chapelaine-handball.fr` · `@chap_handball`.
 2. **`porterie`** — Porterie Handball / PHB (solo) : Orange `#F69200` + Or `#FEC306`, fond clair `#FFF8EB`. Salles : Jean Jahan, Port Boyer. Contacts : `porteriehandball44@gmail.com` · `www.phb-nantes.fr` · `06 79 63 35 36` · `@porterie_handball`.
-3. **`alliance`** — Alliance Portes de l'Erdre (globale) : Duo Vert `#36A611` + Orange `#F69200`, fond clair `#F8FAFC`. Usage : programme du week-end multi-salles, résultats du mois.
+3. **`alliance`** — Alliance Portes de l'Erdre (globale) : Duo Vert `#36A611` + Orange `#F69200`, fond clair `#F8FAFC`, La Chapelaine × PHB uniquement (sans HBC Gesvres). Usage : programme du week-end, résultats du mois.
 4. **`alliance-chapelaine`** — Sous-déclinaison Alliance → La Chapelaine : Logo Alliance + rappel Chapelaine, Vert `#36A611` dominant (`#F1F9EE`). Matchs Alliance à La Coutancière / Mazaire.
 5. **`alliance-porterie`** — Sous-déclinaison Alliance → Porterie (PHB) : Logo Alliance + rappel PHB, Orange `#F69200` / Or `#FEC306` (`#FFF8EB`). Matchs Alliance à Jean Jahan / Port Boyer.
-6. **`alliance-gesvres`** — Sous-déclinaison Alliance → HBC Gesvres / Treillières : Logo Alliance + tri-blasons `Chapelaine × PHB × HBC Gesvres`, Violet `#7C3AED` + Magenta `#E5247A` (`#F5F0FF`). Collectifs en entente (SM2, U19M1/M2, U17F) ou Salle Olympie.
+6. **`alliance-gesvres`** — **Entente Erdre et Gesvres** : Logo Alliance + tri-blasons `Chapelaine × PHB × HBC Gesvres`, Vert `#36A611` + Orange `#F69200` (accents `#7C3AED` / `#E5247A`, `#F8FAFC`). 5 salles dont Salle Olympie (Treillières), collectifs SM2, U19M1/M2, U17F.
 
 ## 2. Production dans Gemini Chat + Canvas
 

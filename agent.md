@@ -20,10 +20,10 @@ Ce dépôt est issu d'un audit complet des ressources graphiques des deux derni�
 |---|---|---|---|---|
 | `chapelaine` | **La Chapelaine Handball** (solo) | `#36A611` (Vert) + `#A4D233` (Citron) + `#0B4F3A` | `#F1F9EE` | La Coutancière, Mazaire · `chapelaine@handball-44.fr` · `www.chapelaine-handball.fr` · `@chap_handball` |
 | `porterie` | **Porterie Handball / PHB** (solo) | `#F69200` (Orange) + `#FEC306` (Or) + `#DF5327` | `#FFF8EB` | Jean Jahan, Port Boyer · `porteriehandball44@gmail.com` · `www.phb-nantes.fr` · `06 79 63 35 36` · `@porterie_handball` |
-| `alliance` | **Alliance Portes de l'Erdre** (globale) | Duo `#36A611` + `#F69200` (extérieur `#418AB3`) | `#F8FAFC` | Programme du week-end multi-salles, résultats du mois, communication commune |
+| `alliance` | **Alliance Portes de l'Erdre** (globale) | Duo `#36A611` + `#F69200` (extérieur `#418AB3`) | `#F8FAFC` | La Chapelaine × PHB · Programme du week-end (Coutancière, Mazaire, Jean Jahan, Port Boyer), résultats du mois |
 | `alliance-chapelaine` | **Alliance → La Chapelaine** | `#36A611` dominant | `#F1F9EE` | Logo Alliance + rappel Chapelaine · Matchs Alliance à La Coutancière / Mazaire |
 | `alliance-porterie` | **Alliance → Porterie (PHB)** | `#F69200` / `#FEC306` dominant | `#FFF8EB` | Logo Alliance + rappel PHB · Matchs Alliance à Jean Jahan / Port Boyer |
-| `alliance-gesvres` | **Alliance → HBC Gesvres / Treillières** | `#7C3AED` (Violet) + `#E5247A` (Magenta) | `#F5F0FF` | Logo Alliance + tri-blasons `Chap × PHB × HBC Gesvres` · Salle Olympie (Treillières), collectifs SM2 / U19M1-M2 / U17F |
+| `alliance-gesvres` | **Entente Erdre et Gesvres** | `#36A611` + `#F69200` (accents `#7C3AED` / `#E5247A`) | `#F8FAFC` | Logo Alliance + tri-blasons `Chap × PHB × HBC Gesvres` · 5 salles dont Salle Olympie (Treillières) |
 
 ---
 

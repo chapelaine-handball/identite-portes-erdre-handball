@@ -6,10 +6,10 @@
 |---|---|---|---|---|---|---|
 | `chapelaine` | **La Chapelaine Handball** | `#36A611` | `#A4D233` | `#F1F9EE` | Lapin | La Coutanciere, Mazaire · `chapelaine@handball-44.fr` · `www.chapelaine-handball.fr` · `@chap_handball` |
 | `porterie` | **Porterie Handball (PHB)** | `#F69200` | `#FEC306` | `#FFF8EB` | Phenix | Jean Jahan, Port Boyer · `porteriehandball44@gmail.com` · `www.phb-nantes.fr` · `06 79 63 35 36` · `@porterie_handball` |
-| `alliance` | **Alliance Portes de l'Erdre** | `#36A611` + `#F69200` | `#FEC306` | `#F8FAFC` | Phenix (G) + Lapin (D) | Multi-salles / Programme WE / Resultats du mois |
+| `alliance` | **Alliance Portes de l'Erdre** | `#36A611` + `#F69200` | `#FEC306` | `#F8FAFC` | Phenix (G) + Lapin (D) | La Chapelaine x PHB (sans HBC Gesvres) · 4 salles · Programme WE / Resultats du mois |
 | `alliance-chapelaine` | **Alliance -> La Chapelaine** | `#36A611` | `#A4D233` | `#F1F9EE` | Lapin | Match Alliance a La Coutanciere / Mazaire |
 | `alliance-porterie` | **Alliance -> Porterie** | `#F69200` | `#FEC306` | `#FFF8EB` | Phenix | Match Alliance a Jean Jahan / Port Boyer |
-| `alliance-gesvres` | **Alliance -> HBC Gesvres / Treillieres** | `#7C3AED` | `#E5247A` | `#F5F0FF` | Geometrique Gesvres | Salle Olympie (Treillieres) · Collectifs SM2, U19M1/M2, U17F · Tri-blasons `Chap x PHB x HBC Gesvres` |
+| `alliance-gesvres` | **Entente Erdre et Gesvres** | `#36A611` + `#F69200` | `#7C3AED` / `#E5247A` | `#F8FAFC` | Phenix (G) + Lapin (D) | 5 salles dont Salle Olympie (Treillieres) · Collectifs SM2, U19M1/M2, U17F · Tri-blasons `Chap x PHB x HBC Gesvres` |
 
 ---
 

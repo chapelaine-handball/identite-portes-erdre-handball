@@ -275,25 +275,6 @@ def add_accent_decorations(container, profile: dict[str, Any], identity_id: str,
         disable_shadow(s2)
         added_shapes.append(s2)
 
-    elif identity_id == "alliance-gesvres":
-        s1 = sh_api.add_shape(MSO_SHAPE.RECTANGLE, Inches(10.9), Inches(-0.75), Inches(3.2), Inches(2.2))
-        s1.rotation = 28
-        s1.line.fill.background()
-        s1.fill.solid()
-        s1.fill.fore_color.rgb = rgb("#7C3AED")
-        set_shape_alpha(s1, a_main)
-        disable_shadow(s1)
-        added_shapes.append(s1)
-
-        s2 = sh_api.add_shape(MSO_SHAPE.RECTANGLE, Inches(11.3), Inches(5.5), Inches(2.9), Inches(2.6))
-        s2.rotation = -24
-        s2.line.fill.background()
-        s2.fill.solid()
-        s2.fill.fore_color.rgb = rgb("#E5247A")
-        set_shape_alpha(s2, a_sec)
-        disable_shadow(s2)
-        added_shapes.append(s2)
-
     else:
         s_tl = sh_api.add_shape(MSO_SHAPE.RECTANGLE, Inches(-1.1), Inches(-0.9), Inches(3.9), Inches(2.3))
         s_tl.rotation = -32
@@ -421,15 +402,15 @@ def _customize_theme_xml(slide_master, profile: dict[str, Any], identity_id: str
 
     accent3_map = {
         "alliance": "#418AB3",
-        "alliance-gesvres": "#36A611",
+        "alliance-gesvres": "#418AB3",
     }
     accent4_map = {
-        "alliance": "#7C3AED",
-        "alliance-gesvres": "#F69200",
+        "alliance": "#A4D233",
+        "alliance-gesvres": "#7C3AED",
     }
     accent5_map = {
-        "alliance": "#E5247A",
-        "alliance-gesvres": "#418AB3",
+        "alliance": "#FEC306",
+        "alliance-gesvres": "#E5247A",
     }
     palette = {
         "dk1": "#111827",

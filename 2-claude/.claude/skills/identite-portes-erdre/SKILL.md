@@ -11,10 +11,10 @@ Ce skill permet a **Claude** (Claude.ai Skills, Claude Code, Claude Artifacts) d
 Consulter `assets/brand-tokens.json` et `references/charte-graphique.md` :
 - `chapelaine` : La Chapelaine Handball solo (Vert `#36A611` + Citron `#A4D233`, La Coutanciere / Mazaire)
 - `porterie` : Porterie Handball / PHB solo (Orange `#F69200` + Or `#FEC306`, Jean Jahan / Port Boyer)
-- `alliance` : Alliance Portes de l'Erdre globale (Duo Vert `#36A611` + Orange `#F69200`)
+- `alliance` : Alliance Portes de l'Erdre globale (Duo Vert `#36A611` + Orange `#F69200`, La Chapelaine × PHB uniquement, sans HBC Gesvres)
 - `alliance-chapelaine` : Alliance declinee La Chapelaine (`#36A611` dominant)
 - `alliance-porterie` : Alliance declinee Porterie / PHB (`#F69200` / `#FEC306` dominant)
-- `alliance-gesvres` : Alliance -> HBC Gesvres / Treillieres (Violet `#7C3AED` + Magenta `#E5247A`, Salle Olympie, tri-blasons)
+- `alliance-gesvres` : **Entente Erdre et Gesvres** (`#36A611` + `#F69200`, accents `#7C3AED`/`#E5247A`, tri-blasons `Chap × PHB × HBC Gesvres`, 5 salles dont Salle Olympie)
 
 ## 2. Methode de generation dans Claude
 

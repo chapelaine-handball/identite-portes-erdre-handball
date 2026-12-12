@@ -129,11 +129,9 @@
       "id": "alliance",
       "name": "Alliance Portes de l'Erdre",
       "short_name": "Portes de l'Erdre",
-      "parent_brand": "La Chapelaine × PHB × HBC Gesvres",
+      "parent_brand": "La Chapelaine × Porterie Handball (PHB)",
       "primary": "#36A611",
       "secondary": "#F69200",
-      "tertiary": "#7C3AED",
-      "magenta_gesvres": "#E5247A",
       "away_blue": "#418AB3",
       "deep_accent": "#111827",
       "light_tint": "#F8FAFC",
@@ -146,8 +144,7 @@
         "dark_primary": "assets/logos/logo-alliance-dark-bg.png",
         "secondary_badges": [
           "assets/logos/logo-chapelaine.png",
-          "assets/logos/logo-porterie-phb.png",
-          "assets/logos/logo-hbc-gesvres.png"
+          "assets/logos/logo-porterie-phb.png"
         ]
       },
       "watermarks": {
@@ -161,16 +158,15 @@
         "Gymnase La Coutancière",
         "Complexe Sportif de Mazaire",
         "Gymnase Jean Jahan",
-        "Gymnase Port Boyer",
-        "Salle Olympie (Treillières)"
+        "Gymnase Port Boyer"
       ],
-      "city": "La Chapelle-sur-Erdre · Nantes Porterie · Treillières",
+      "city": "La Chapelle-sur-Erdre · Nantes Porterie",
       "contact": {
         "email": "chapelaine@handball-44.fr / porteriehandball44@gmail.com",
         "website": "www.chapelaine-handball.fr · www.phb-nantes.fr",
         "instagram": "@chap_handball · @porterie_handball"
       },
-      "footer_line": "Alliance Portes de l'Erdre · La Chapelaine × Porterie Handball × HBC Gesvres"
+      "footer_line": "Alliance Portes de l'Erdre · La Chapelaine × Porterie Handball (PHB)"
     },
     "alliance-chapelaine": {
       "id": "alliance-chapelaine",
@@ -249,17 +245,17 @@
     },
     "alliance-gesvres": {
       "id": "alliance-gesvres",
-      "name": "Alliance Portes de l'Erdre — HBC Gesvres / Treillières",
-      "short_name": "Alliance · HBC Gesvres",
-      "parent_brand": "Alliance Portes de l'Erdre × HBC Gesvres",
-      "primary": "#7C3AED",
-      "secondary": "#E5247A",
-      "deep_accent": "#5B21B6",
-      "light_tint": "#F5F0FF",
-      "table_header_bg": "#7C3AED",
+      "name": "Entente Erdre et Gesvres",
+      "short_name": "Entente Erdre et Gesvres",
+      "parent_brand": "La Chapelaine × PHB × HBC Gesvres",
+      "primary": "#36A611",
+      "secondary": "#F69200",
+      "deep_accent": "#111827",
+      "light_tint": "#F8FAFC",
+      "table_header_bg": "#111827",
       "table_header_fg": "#FFFFFF",
-      "social_glow_tl": "rgba(124, 58, 237, 0.58)",
-      "social_glow_br": "rgba(229, 36, 122, 0.35)",
+      "social_glow_tl": "rgba(246, 146, 0, 0.50)",
+      "social_glow_br": "rgba(54, 166, 17, 0.50)",
       "logos": {
         "light_primary": "assets/logos/logo-alliance-light-bg.png",
         "dark_primary": "assets/logos/logo-alliance-dark-bg.png",
@@ -272,20 +268,29 @@
         "monochrome_black": "assets/logos/logo-hbc-gesvres-monochrome-noir.png"
       },
       "watermarks": {
-        "light": "assets/watermarks/watermark-gesvres-light.png",
-        "dark": "assets/watermarks/watermark-gesvres-dark.png",
-        "position": "right"
+        "light": "assets/watermarks/watermark-phoenix-light.png",
+        "light_right": "assets/watermarks/watermark-rabbit-light.png",
+        "dark": "assets/watermarks/watermark-phoenix-dark.png",
+        "dark_right": "assets/watermarks/watermark-rabbit-dark.png",
+        "position": "dual"
       },
       "venues": [
+        "Gymnase La Coutancière",
+        "Complexe Sportif de Mazaire",
+        "Gymnase Jean Jahan",
+        "Gymnase Port Boyer",
         "Salle Olympie (Treillières)"
       ],
-      "city": "Treillières",
+      "city": "La Chapelle-sur-Erdre · Nantes Porterie · Treillières",
       "contact": {
         "email": "chapelaine@handball-44.fr / porteriehandball44@gmail.com",
         "website": "www.chapelaine-handball.fr · www.phb-nantes.fr",
         "instagram": "@chap_handball · @porterie_handball"
       },
-      "footer_line": "Alliance Portes de l'Erdre × HBC Gesvres (Treillières) · Salle Olympie"
+      "footer_line": "Entente Erdre et Gesvres · La Chapelaine × Porterie Handball × HBC Gesvres",
+      "tertiary": "#7C3AED",
+      "magenta_gesvres": "#E5247A",
+      "away_blue": "#418AB3"
     }
   },
   "semantic_colors": {

@@ -10,10 +10,10 @@ Ce skill s'utilise directement en clonant le dépôt `https://github.com/padewit
 ## 1. Identifier le profil parmi les 6 officiels
 - `chapelaine` : La Chapelaine Handball solo (`#36A611` / `#A4D233`)
 - `porterie` : Porterie Handball / PHB solo (`#F69200` / `#FEC306`)
-- `alliance` : Portes de l'Erdre globale (`#36A611` + `#F69200`)
+- `alliance` : Portes de l'Erdre globale (`#36A611` + `#F69200`, La Chapelaine × PHB uniquement, sans HBC Gesvres)
 - `alliance-chapelaine` : Déclinaison Portes de l'Erdre → La Chapelaine (`#36A611` dominant)
 - `alliance-porterie` : Déclinaison Portes de l'Erdre → Porterie / PHB (`#F69200` / `#FEC306` dominant)
-- `alliance-gesvres` : Entente HBC Gesvres / Treillières (`#7C3AED` + `#E5247A`)
+- `alliance-gesvres` : **Entente Erdre et Gesvres** (`#36A611` + `#F69200`, tri-blasons `Chapelaine × PHB × HBC Gesvres`, 5 salles dont Salle Olympie)
 
 Consulter `references/charte-graphique.md` et `1-antigravity/assets/brand-tokens.json` pour les hexadécimaux, contacts et exceptions.
 
