@@ -10,7 +10,7 @@ Ce dépôt est issu d'un audit complet des ressources graphiques des deux derni�
 - **Canva** : Brand Kit officiel `kAFmis_DpxM`, charte `DAHdbNEMcgI`, modèle maître Instagram 25–27 `DAGiAK4IEFo` (39 pages, `1080×1350`), stories `DAGT1IzhKUs` (20 pages, `9:16`), carrés `DAGxoqUh1sM`, modèles commentés `DAGc285TLmQ` / `DAGc242ob5E`, portraits `DAHXEuAKoW8`, recrutement `DAHT-bg5uc0`, inscriptions `DAHT-do5Cms`, affiches `DAGxohUOlu8`, flyer PHB `DAGxc9iLDBM`, Tour'Noir `DAHU6FAlqcY`, dossier `logos club` `FAFT1JEoUWk` (`HBC Gesvres` = `MAG3vpoawM0`).
 - **Instagram** : `@chap_handball` (La Chapelaine Handball) et `@porterie_handball` (Porterie Handball / PHB).
 - **Master PowerPoint de référence** : base bureautique 16:9 harmonisée en **Mode Clair `#FFFFFF` prioritaire** pour l'impression (option `--dark-cover` disponible sur PowerPoint), avec **thème natif intégré par profil** (`theme1.xml`, Masque des diapositives, 9 dispositions en français prêtes pour « Nouvelle diapositive ») et **en-têtes/pieds de page compacts** (`+35 %` de surface de contenu).
-- **Hébergement GitHub Pages public** : `https://padewitte.github.io/identite-portes-erdre-handball/` (déployé depuis `docs/` via `.github/workflows/deploy-pages.yml`).
+- **Hébergement GitHub Pages public** : `https://chapelaine-handball.github.io/identite-portes-erdre-handball/` (déployé depuis `docs/` via `.github/workflows/deploy-pages.yml`).
 
 ---
 
@@ -58,7 +58,7 @@ Ce dépôt est issu d'un audit complet des ressources graphiques des deux derni�
 Chaque pack est **100 % indépendant** (duplication intégrale sans liens relatifs `../` inter-dossiers) :
 - Racine (`GEMINI.md`, `.agents/skills/identite-portes-erdre/SKILL.md`) + `1-antigravity/` (`assets/`, `scripts/`, `templates/`, `examples/`) : Google Antigravity (cloner et ouvrir directement la racine du repo).
 - `2-claude/` : Claude (`identite-portes-erdre-claude-skill.zip` sans `.ttf` ni `.svg` grâce à `fonts_bundle.py`, `.claude/skills/`, `CLAUDE.md`, `projet-claude/`, copies locales complètes).
-- `3-gemini-chat/` : Gemini Chat Web (`identite-portes-erdre-gemini-skill.zip` contenant uniquement `.md`/`.txt`/`.html` + URLs HTTPS `https://padewitte.github.io/identite-portes-erdre-handball/...` avec `crossorigin="anonymous"` sur `<img>`, copies locales complètes).
+- `3-gemini-chat/` : Gemini Chat Web (`identite-portes-erdre-gemini-skill.zip` contenant uniquement `.md`/`.txt`/`.html` + URLs HTTPS `https://chapelaine-handball.github.io/identite-portes-erdre-handball/...` avec `crossorigin="anonymous"` sur `<img>`, copies locales complètes).
 - `docs/` : site GitHub Pages (`index.html` style Alliance + section Mises à jour, `.nojekyll`, `assets/` PNG + `brand-tokens.json`, `templates/`, `downloads/`).
 
 ---

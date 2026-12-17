@@ -1,6 +1,6 @@
 # Identité Graphique — La Chapelaine · Porterie (PHB) · Alliance Portes de l'Erdre
 
-Pour **Google Antigravity**, il suffit de cloner ce dépôt (`git clone https://github.com/padewitte/identite-portes-erdre-handball.git`) et d'ouvrir directement sa racine (`GEMINI.md` et `.agents/skills/` y sont détectés automatiquement).
+Pour **Google Antigravity**, il suffit de cloner ce dépôt (`git clone https://github.com/chapelaine-handball/identite-portes-erdre-handball.git`) et d'ouvrir directement sa racine (`GEMINI.md` et `.agents/skills/` y sont détectés automatiquement).
 
 Pour **Claude** et **Gemini Chat**, des packs et archives `.zip` autonomes prêts à importer sont fournis dans `2-claude/` et `3-gemini-chat/`.
 
@@ -36,7 +36,7 @@ Pour **Claude** et **Gemini Chat**, des packs et archives `.zip` autonomes prêt
 
 ---
 
-## Déploiement Git & GitHub Pages (`padewitte.github.io`)
+## Déploiement Git & GitHub Pages (`chapelaine-handball.github.io`)
 
 Le dépôt est pré-configuré (`.gitignore`, `.gitattributes`, `.github/workflows/deploy-pages.yml` et dossier `docs/`) pour publier automatiquement le portail public, les logos PNG, les filigranes, les icônes, `brand-tokens.json`, les modèles Office et les archives Skills via **GitHub Pages**.
 
@@ -46,10 +46,10 @@ Depuis votre terminal Git (ou GitHub Desktop) dans le dossier `identite-portes-e
 git init -b main
 git add .
 git commit -m "Initial commit: charte graphique, packs Antigravity/Claude/Gemini et GitHub Pages"
-git remote add origin https://github.com/padewitte/identite-portes-erdre-handball.git
+git remote add origin https://github.com/chapelaine-handball/identite-portes-erdre-handball.git
 git push -u origin main
 ```
-*(Si vous poussez dans un dépôt projet `identite-portes-erdre-handball`, le site sera servi sur `https://padewitte.github.io/identite-portes-erdre-handball/`. Si vous poussez dans votre dépôt racine `padewitte.github.io`, il sera servi directement sur `https://padewitte.github.io/`.)*
+*(Si vous poussez dans le dépôt `chapelaine-handball/identite-portes-erdre-handball`, le site est servi automatiquement sur `https://chapelaine-handball.github.io/identite-portes-erdre-handball/`.)*
 
 ### 2. Activer GitHub Pages sur GitHub
 1. Allez dans **Settings → Pages** de votre dépôt GitHub.
@@ -61,6 +61,6 @@ git push -u origin main
 
 ## Prompt générique à copier dans n'importe quelle IA
 
-> Respecte strictement la charte graphique officielle disponible sur https://padewitte.github.io/identite-portes-erdre-handball/ (jetons et codes couleurs : https://padewitte.github.io/identite-portes-erdre-handball/assets/brand-tokens.json). Utilise exclusivement les logos officiels (couleur ou monochrome blanc/noir selon le fond) et les polices de la charte (Aptos Display et Aptos pour Word/PowerPoint ; Bebas Neue, Permanent Marker, Barlow et Contrail One pour le Web et Instagram). Ne mets jamais de barre épaisse colorée en haut ou sur le côté et garde des arrondis discrets (<= 9px). Pour les affiches (A4/A3/événements), Canva reste la référence officielle.
+> Respecte strictement la charte graphique officielle disponible sur https://chapelaine-handball.github.io/identite-portes-erdre-handball/ (jetons et codes couleurs : https://chapelaine-handball.github.io/identite-portes-erdre-handball/assets/brand-tokens.json). Utilise exclusivement les logos officiels (couleur ou monochrome blanc/noir selon le fond) et les polices de la charte (Aptos Display et Aptos pour Word/PowerPoint ; Bebas Neue, Permanent Marker, Barlow et Contrail One pour le Web et Instagram). Ne mets jamais de barre épaisse colorée en haut ou sur le côté et garde des arrondis discrets (<= 9px). Pour les affiches (A4/A3/événements), Canva reste la référence officielle.
 
 > **Note Affiches** : Pour les affiches (événements, tournois, forums), **Canva reste la référence officielle** (`DAGxohUOlu8`, `DAHU6FAlqcY`, Brand Kit `kAFmis_DpxM`).

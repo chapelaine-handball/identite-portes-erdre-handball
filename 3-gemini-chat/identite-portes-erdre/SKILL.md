@@ -5,7 +5,7 @@ description: "Genere des visuels Instagram (1080x1350 et 1080x1920 via Gemini Ca
 
 # Identité Graphique — La Chapelaine · Porterie (PHB) · Alliance Portes de l'Erdre
 
-Ce skill permet à **Gemini** (`gemini.google.com`, via `/identite-portes-erdre` et **Canvas**) de produire des visuels Instagram complets (avec les **vrais logos, filigranes et icônes officiels chargés automatiquement en HTTPS** depuis `https://padewitte.github.io/identite-portes-erdre-handball/`) et de préparer des supports Word / Google Docs et PowerPoint / Google Slides conformes à la charte des clubs.
+Ce skill permet à **Gemini** (`gemini.google.com`, via `/identite-portes-erdre` et **Canvas**) de produire des visuels Instagram complets (avec les **vrais logos, filigranes et icônes officiels chargés automatiquement en HTTPS** depuis `https://chapelaine-handball.github.io/identite-portes-erdre-handball/`) et de préparer des supports Word / Google Docs et PowerPoint / Google Slides conformes à la charte des clubs.
 
 ## 1. Identifier UN seul profil officiel parmi les 6
 Consulter `references/charte-graphique.md`, `references/brand-tokens.txt` et `references/assets-urls.md` :

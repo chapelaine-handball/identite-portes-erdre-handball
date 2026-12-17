@@ -11,7 +11,7 @@ Ce dossier est **100 % dédié à Google Gemini Web (`gemini.google.com`)**, à 
 3. Sélectionnez l'archive **`identite-portes-erdre-gemini-skill.zip`** située à la racine de ce dossier `3-gemini-chat` *(ou importez directement le fichier `identite-portes-erdre/SKILL.md`)*.
 4. Validez la création du skill **`identite-portes-erdre`**.
 
-*(Tous les logos, filigranes, icônes de salles et modèles Office sont chargés automatiquement via leurs URLs HTTPS publiques sur `https://padewitte.github.io/identite-portes-erdre-handball/` : aucun fichier local à sélectionner à la main !)*
+*(Tous les logos, filigranes, icônes de salles et modèles Office sont chargés automatiquement via leurs URLs HTTPS publiques sur `https://chapelaine-handball.github.io/identite-portes-erdre-handball/` : aucun fichier local à sélectionner à la main !)*
 
 ---
 

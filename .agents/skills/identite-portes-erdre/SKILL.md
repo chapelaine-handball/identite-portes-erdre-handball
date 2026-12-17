@@ -5,7 +5,7 @@ description: Génère des documents Word (.docx), présentations PowerPoint (.pp
 
 # Identité Graphique — Antigravity Skill
 
-Ce skill s'utilise directement en clonant le dépôt `https://github.com/padewitte/identite-portes-erdre-handball.git` et en l'ouvrant à sa racine dans **Google Antigravity**.
+Ce skill s'utilise directement en clonant le dépôt `https://github.com/chapelaine-handball/identite-portes-erdre-handball.git` et en l'ouvrant à sa racine dans **Google Antigravity**.
 
 ## 1. Identifier le profil parmi les 6 officiels
 - `chapelaine` : La Chapelaine Handball solo (`#36A611` / `#A4D233`)

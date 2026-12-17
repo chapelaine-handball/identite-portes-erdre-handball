@@ -3,7 +3,7 @@
 Ce dépôt Git contient tout le système de marque de **La Chapelaine Handball**, **Porterie Handball (PHB)**, **Portes de l'Erdre** et **HBC Gesvres / Treillières**.
 
 ## Utilisation dans Antigravity
-1. Cloner ce dépôt (`git clone https://github.com/padewitte/identite-portes-erdre-handball.git`) et ouvrir la racine dans **Antigravity**.
+1. Cloner ce dépôt (`git clone https://github.com/chapelaine-handball/identite-portes-erdre-handball.git`) et ouvrir la racine dans **Antigravity**.
 2. Le skill actif est `.agents/skills/identite-portes-erdre/SKILL.md`.
 3. Pour toute demande de document Word, PowerPoint ou visuel Instagram :
    - Rattacher la demande à l'un des 6 profils (`chapelaine`, `porterie`, `alliance`, `alliance-chapelaine`, `alliance-porterie`, `alliance-gesvres`).

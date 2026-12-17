@@ -5,7 +5,7 @@ Pour **Google Antigravity**, il suffit de **cloner ce dépôt Git** et d'ouvrir 
 ## Démarrage rapide
 1. Clonez le dépôt :
    ```bash
-   git clone https://github.com/padewitte/identite-portes-erdre-handball.git
+   git clone https://github.com/chapelaine-handball/identite-portes-erdre-handball.git
    ```
 2. Ouvrez le dossier racine `identite-portes-erdre-handball` dans **Antigravity** (*File → Open Folder*).
 3. Antigravity détecte automatiquement `GEMINI.md` et `.agents/skills/identite-portes-erdre/SKILL.md` à la racine.
